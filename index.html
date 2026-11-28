@@ -1,0 +1,1758 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Garage 34</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a black showroom opener with a full-width wordmark, then a bright gallery floor where each car is photographed like a catalogue plate. */
+:root{
+  --ink:#0b0b0c; --ink-2:#161618; --paper:#f4f3f0; --white:#ffffff; --line:#e2e0db; --line-dark:#2a2a2d;
+  --muted:#6d6b66; --muted-dark:#9a9893; --accent:#b8925a; --ok:#2f7a45; --err:#b4432f;
+  --display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:4px;
+  --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.label{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:600 14px/1 var(--sans);cursor:pointer;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.btn.solid{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn.solid:hover{background:#2b2b2e}
+.btn.light{background:var(--white);color:var(--ink);border-color:var(--white)}
+.btn.light:hover{background:#e9e7e2}
+.btn.ghost-light{color:var(--white);border-color:rgba(255,255,255,.45)}
+.btn.ghost-light:hover{border-color:var(--white)}
+.btn.sm{height:38px;padding:0 16px;font-size:13px}
+.btn svg{width:16px;height:16px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;color:var(--white);transition:background .35s,color .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(244,243,240,.92);backdrop-filter:blur(14px);color:var(--ink);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.mark{font:800 20px/1 var(--display);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.mark i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;letter-spacing:0}
+.nav nav{display:flex;gap:30px;margin-left:auto}
+.nav nav a{text-decoration:none;font-weight:500;font-size:14px;opacity:.8}
+.nav nav a:hover{opacity:1}
+.nav .btn{height:40px;font-size:13px}
+.nav:not(.solid) .btn.solid{background:var(--white);color:var(--ink);border-color:var(--white)}
+@media (max-width:900px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+/* ---------- hero / intro ---------- */
+.hero{position:relative;height:min(100svh,980px);min-height:560px;background:var(--ink);color:var(--white);overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.88) 100%);pointer-events:none}
+.hero-inner{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(20px,3vw,40px)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(10px,2vw,22px)}
+.hero-top p{max-width:38ch;font-size:clamp(15px,1.3vw,18px);color:rgba(255,255,255,.82)}
+.hero-top .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.wordmark{font:900 clamp(64px,17.2vw,260px)/.8 var(--display);letter-spacing:-.065em;white-space:nowrap;margin:0 0 0 -.04em;display:flex;overflow:hidden;padding-bottom:.04em}
+.wordmark span{display:inline-block;transform:translateY(105%);animation:rise 1.1s cubic-bezier(.2,.75,.15,1) forwards}
+.wordmark .gap{width:.22em}
+@media (max-width:620px){.wordmark{font-size:21vw;flex-wrap:wrap;line-height:.84}.wordmark .gap{flex-basis:100%;height:0}}
+@keyframes rise{to{transform:none}}
+.hero-meta{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px;margin-top:clamp(10px,1.6vw,18px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);flex-wrap:wrap}
+.vid-ctrl{position:absolute;z-index:3;right:var(--gr);top:calc(88px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.25);color:#fff;display:grid;place-items:center;cursor:pointer}
+.curtain{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;transition:opacity .8s ease .2s,visibility 0s linear 1s}
+.curtain.gone{opacity:0;visibility:hidden}
+.curtain .m{font:800 15px/1 var(--display);letter-spacing:.4em;color:#fff;display:flex;flex-direction:column;align-items:center;gap:18px}
+.curtain .bar{width:140px;height:1px;background:rgba(255,255,255,.2);overflow:hidden}
+.curtain .bar i{display:block;height:100%;width:40%;background:#fff;animation:load 1s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+
+/* ---------- brand strip: logo marquee ---------- */
+.brands{background:var(--white);border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+.brands::before,.brands::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.brands::before{left:0;background:linear-gradient(90deg,var(--white),rgba(255,255,255,0))}
+.brands::after{right:0;background:linear-gradient(270deg,var(--white),rgba(255,255,255,0))}
+.marquee{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.brands:hover .marquee,.brands:focus-within .marquee{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.logo-set{display:flex;align-items:center;gap:clamp(40px,5vw,72px);padding:30px clamp(20px,2.5vw,36px)}
+.logo-btn{flex:none;height:64px;display:grid;place-items:center;background:none;border:0;padding:0 6px;cursor:pointer;border-radius:8px}
+.logo-btn img{height:var(--h,34px);width:auto;max-width:190px;filter:grayscale(1) brightness(0);opacity:.55;transition:opacity .25s,filter .25s}
+.logo-btn:hover img,.logo-btn[aria-pressed="true"] img{opacity:1;filter:none}
+.logo-word{font:600 19px/1 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ink);opacity:.55;transition:opacity .25s}
+.logo-btn:hover .logo-word,.logo-btn[aria-pressed="true"] .logo-word{opacity:1}
+.logo-btn[aria-pressed="true"]{box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
+@media (prefers-reduced-motion: reduce){.marquee{width:auto;overflow-x:auto}.marquee .logo-set[aria-hidden]{display:none}}
+
+section{padding-block:clamp(72px,9vw,128px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:end;margin-bottom:clamp(36px,4.5vw,60px)}
+.sec-head h2{font-size:clamp(38px,5.6vw,80px);line-height:.95}
+.sec-head p{color:var(--muted);font-size:16px}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr}}
+
+/* ---------- spotlight ---------- */
+.spot{background:var(--white);overflow:hidden}
+.spot .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.spot h2{font-size:clamp(44px,6.4vw,96px);line-height:.92}
+.spot .lede{color:var(--muted);font-size:17px;margin-top:22px;max-width:40ch}
+.spot .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin:32px 0}
+.spot .facts div{background:var(--white);padding:16px 0}
+.spot .facts b{display:block;font:700 26px/1.1 var(--display);letter-spacing:-.02em}
+.spot .facts span{font-size:12px;color:var(--muted)}
+.spot figure{margin:0 calc(-1 * var(--gr)) 0 0;position:relative}
+.spot figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r) 0 0 var(--r)}
+.spot figcaption{position:absolute;left:16px;bottom:14px;font-size:11px;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+@media (max-width:900px){.spot .wrap{grid-template-columns:1fr}.spot figure{margin:0}.spot figure img{border-radius:var(--r)}}
+
+/* ---------- nav icons ---------- */
+.navicons{display:flex;gap:6px}
+.navicon{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid currentColor;border-color:rgba(127,127,127,.35);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.navicon:hover{border-color:currentColor}
+.count-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font:700 11px/18px var(--sans)}
+@media (max-width:900px){.navicons{margin-left:auto}.nav .btn{margin-left:0!important}}
+@media (max-width:460px){.nav .btn.sm{display:none}.navicons{margin-left:auto}}
+
+/* ---------- hearts ---------- */
+.card-wrap{position:relative}
+.heart{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .2s}
+.heart:hover{transform:scale(1.08)}
+.heart[aria-pressed="true"]{color:#c8102e}
+.heart[aria-pressed="true"] svg{fill:currentColor}
+.heart.pop{animation:pop .35s cubic-bezier(.2,.8,.3,1.4)}
+@keyframes pop{40%{transform:scale(1.28)}}
+.heart.inline{position:static;box-shadow:none;border:1px solid var(--line);width:48px;height:48px}
+.save-toggle[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.linkbtn{background:none;border:0;padding:0;font:600 13px var(--sans);color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s}
+.scrim.in{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:111;width:min(440px,100%);background:var(--white);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.75,.15,1);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.in{transform:none}
+.drawer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px max(22px,env(safe-area-inset-right,0px)) 18px 24px;border-bottom:1px solid var(--line)}
+.drawer-top h2{font-size:30px;margin-top:8px}
+.drawer-list{flex:1;overflow:auto;padding:8px max(22px,env(safe-area-inset-right,0px)) 8px 24px}
+.sd-item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sd-item img{width:96px;height:72px;object-fit:cover;border-radius:var(--r)}
+.sd-item b{display:block;font:600 16px/1.2 var(--display)}
+.sd-item span{display:block;font-size:12.5px;color:var(--muted);margin:3px 0 6px}
+.iconbtn.sm{width:34px;height:34px}
+.sd-empty{padding:48px 4px;text-align:left}
+.sd-empty h3{font-size:24px;margin-bottom:8px}
+.sd-empty p{color:var(--muted);margin-bottom:20px}
+.drawer-foot{display:grid;gap:8px;padding:16px max(22px,env(safe-area-inset-right,0px)) 20px 24px;border-top:1px solid var(--line)}
+.drawer-foot .btn{width:100%}
+
+/* ---------- compare ---------- */
+.cmp-wrap{flex:1;overflow:auto;padding:24px var(--gr) 40px var(--gl)}
+.cmp-grid{display:grid;grid-template-columns:170px repeat(var(--n),minmax(210px,1fr));min-width:min-content;max-width:1280px;margin:0 auto}
+@media (max-width:700px){.cmp-grid{grid-template-columns:104px repeat(var(--n),minmax(168px,1fr))}}
+.cmp-corner{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:0 16px 16px 0;font-size:12.5px;color:var(--muted);position:sticky;left:0;background:var(--paper);z-index:1}
+.cmp-head{padding:0 10px 16px;display:grid;gap:10px;align-content:start}
+.cmp-head img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.cmp-head select{height:44px;border-radius:var(--r);border:1px solid var(--line);background:var(--white);padding:0 10px;font:600 14px var(--sans);width:100%}
+.cmp-acts{display:flex;gap:14px}
+.cmp-label{padding:13px 16px 13px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);position:sticky;left:0;background:var(--paper);z-index:1}
+.cmp-cell{padding:13px 10px;border-top:1px solid var(--line);font-weight:600;font-size:14px}
+.cmp-cell.best{color:#1f6b3a}
+.cmp-cell.best::after{content:"Best";margin-left:8px;font:700 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:#e3f1e6;color:#1f6b3a;padding:4px 6px;border-radius:999px;vertical-align:2px}
+
+/* ---------- quiz ---------- */
+.quiz-sec{background:var(--white)}
+.quiz{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.quiz-progress{height:4px;background:var(--line)}
+.quiz-progress i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s cubic-bezier(.2,.75,.15,1)}
+#quiz-body{padding:clamp(24px,4vw,56px)}
+.q-step h3{font-size:clamp(26px,3.2vw,42px);margin:12px 0 28px;outline:none}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.q-opt{min-height:84px;text-align:left;padding:18px 20px;border-radius:var(--r);border:1px solid var(--line);background:var(--white);font:600 16px/1.3 var(--display);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.q-opt:hover{border-color:var(--ink);transform:translateY(-2px)}
+.q-opt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.q-back{margin-top:22px;color:var(--muted)}
+.q-result{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,3vw,44px)}
+@media (max-width:900px){.q-result{grid-template-columns:1fr}}
+.q-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:640px){.q-match{grid-template-columns:1fr}}
+.q-match img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.q-match h3{font-size:clamp(28px,3vw,40px);margin:10px 0 6px;outline:none}
+.q-match p{color:var(--muted);font-size:14px}
+.q-match ul{margin:16px 0 22px;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
+.q-match li{padding-left:22px;position:relative}
+.q-match li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--accent)}
+.q-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q-also{display:grid;gap:12px;align-content:start}
+.q-alt{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:8px;cursor:pointer;font:inherit;color:inherit}
+.q-alt:hover{border-color:var(--ink)}
+.q-alt img{width:88px;height:66px;object-fit:cover;border-radius:3px}
+.q-alt b{display:block;font:600 15px/1.2 var(--display)}
+.q-alt small{color:var(--muted)}
+
+/* ---------- trade-in: one box ---------- */
+.sell-box{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--line-dark);border-radius:var(--r);background:var(--ink-2);overflow:hidden}
+.sb-col{padding:clamp(22px,3vw,36px);display:grid;gap:18px;align-content:start}
+.sb-est{border-left:1px solid var(--line-dark);background:#0f0f11}
+.sb-contact{grid-column:1/-1;border-top:1px solid var(--line-dark)}
+@media (max-width:900px){.sell-box{grid-template-columns:1fr}.sb-est{border-left:0;border-top:1px solid var(--line-dark)}}
+.sb-step{display:flex;align-items:center;gap:10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dark)}
+.sb-step i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--ink);font:700 12px var(--display);letter-spacing:0}
+.sell-box .field label{color:var(--muted-dark)}
+.sell-box .field input,.sell-box .field select{background:#0b0b0c;border-color:var(--line-dark);color:#fff}
+.sell-box input[type=range]{accent-color:#fff;height:44px;background:none;border:0;padding:0}
+.est-val{font:800 clamp(36px,4.4vw,60px)/1 var(--display);letter-spacing:-.04em}
+.est-note{font-size:12.5px;color:var(--muted-dark);max-width:52ch;margin-top:-6px}
+.toward{display:grid;gap:12px;border-top:1px solid var(--line-dark);padding-top:18px}
+.toward-out{font-size:14px;color:#d9d6d0;line-height:1.5}
+.toward-out b{display:block;font:700 22px/1.2 var(--display);color:#fff;letter-spacing:-.02em}
+.sb-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:start}
+.sb-fields .btn{margin-top:23px;height:48px}
+@media (max-width:900px){.sb-fields{grid-template-columns:1fr 1fr}.sb-fields .btn{grid-column:1/-1;margin-top:4px}}
+@media (max-width:520px){.sb-fields{grid-template-columns:1fr}}
+.sb-fine{font-size:12px;color:var(--muted-dark)}
+.sell-box .success{margin-top:0}
+.steps.steps-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:none;margin-top:clamp(40px,5vw,64px);padding-top:32px;border-top:1px solid var(--line-dark)}
+@media (max-width:820px){.steps.steps-row{grid-template-columns:1fr}}
+
+/* ---------- lift inspection (scroll story) ---------- */
+.lift{background:#0b0b0c;color:#fff;padding:0}
+.lift-track{position:relative}
+.lift-sticky{position:relative;height:min(100svh,920px);min-height:620px;display:flex;flex-direction:column;overflow:hidden}
+.lift-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;width:100%;padding-top:calc(92px + env(safe-area-inset-top,0px))}
+.lift-head .label{color:var(--muted-dark)}
+.lift-head h2{font-size:clamp(30px,4.2vw,62px);line-height:.95;margin-top:12px;max-width:16ch}
+.lift-side{display:flex;align-items:flex-end;gap:18px;flex:none}
+.lift-count{text-align:right}
+.lift-skip{height:38px;padding:0 16px;border-radius:999px;border:1px solid #4a4a4f;background:transparent;color:#fff;font:600 13px var(--sans);cursor:pointer;margin-bottom:6px}
+.lift-skip:hover{border-color:#fff}
+.lift-count b{display:block;font:800 clamp(48px,6.4vw,96px)/.9 var(--display);letter-spacing:-.05em}
+.lift-count span{font-size:12px;color:var(--muted-dark);letter-spacing:.08em}
+.lift-stage{position:relative;flex:1;min-height:0;container-type:size}
+.lift-stage>*{--cw:min(74cqw,140cqh,860px)}
+.bay{position:absolute;inset:0 0 22% 0;background:radial-gradient(70% 90% at 50% 100%,#1c1d21 0%,#0b0b0c 70%)}
+.led{position:absolute;left:12%;right:12%;height:2px;border-radius:2px;background:#f2f0eb;box-shadow:0 0 18px 3px rgba(255,255,255,.28)}
+.led.l1{top:10%}.led.l2{top:16%;left:24%;right:24%;opacity:.55}
+.floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#19191c,#0c0c0e);border-top:1px solid #2c2c31;overflow:hidden}
+.reflect{position:absolute;top:0;left:50%;width:var(--cw);opacity:.16;transform-origin:50% 0;-webkit-mask:linear-gradient(180deg,#000 0%,transparent 55%);mask:linear-gradient(180deg,#000 0%,transparent 55%)}
+.reflect img{width:100%;transform:scaleY(-1);transform-origin:50% 50%}
+.post{position:absolute;bottom:22%;width:clamp(12px,1.5cqw,20px);height:64%;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#26272b,#4a4c52 50%,#26272b);box-shadow:inset 0 2px 0 #6a6c72}
+.post::after{content:"";position:absolute;left:-30%;right:-30%;bottom:0;height:8px;background:#2f3035;border-radius:2px}
+.post.p1{left:calc(50% - var(--cw) / 2 - 5cqw)}
+.post.p2{left:calc(50% + var(--cw) / 2 + 5cqw - clamp(12px,1.5cqw,20px))}
+.rig{position:absolute;left:50%;bottom:22%;width:var(--cw);transform:translate(150vw,0);will-change:transform;z-index:2}
+.car-body{position:relative;z-index:2}
+.car-img{width:100%;display:block}
+.wheel{position:absolute;top:44.4%;width:15.8%;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:rotate(var(--rot,0deg));z-index:1}
+.wheel.w1{left:11%}.wheel.w2{left:74.9%}
+.wheel img{position:absolute;width:632.95%;max-width:none;left:-69.5%;top:-78.7%}
+.wheel.w2 img{left:-473.9%}
+.arms{position:absolute;left:0;right:0;top:86%;height:9px;z-index:1}
+.arms i{position:absolute;top:0;height:100%;background:linear-gradient(180deg,#5a5c62,#2b2c30);border-radius:2px;transform:scaleX(var(--arm,0))}
+.arms i:first-child{right:72%;left:calc(-5cqw);transform-origin:left center}
+.arms i:last-child{left:72%;right:calc(-5cqw);transform-origin:right center}
+.shadow{position:absolute;left:50%;bottom:calc(22% - 10px);width:calc(var(--cw) * .9);height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.85),transparent 70%);transform:translateX(150vw);z-index:1}
+.scan{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(media/lift-car.webp) center/100% 100% no-repeat;mask:url(media/lift-car.webp) center/100% 100% no-repeat;background:linear-gradient(90deg,transparent calc(var(--sx,0) * 110% - 14%),rgba(150,225,255,.85) calc(var(--sx,0) * 110% - 5%),transparent calc(var(--sx,0) * 110% - 4%));opacity:var(--so,0);mix-blend-mode:screen;z-index:3}
+.zone{position:absolute;border:2px solid #f5c542;border-radius:14px;opacity:0;transition:opacity .35s;box-shadow:0 0 26px rgba(245,197,66,.35),inset 0 0 18px rgba(245,197,66,.15);z-index:3;pointer-events:none}
+.zone.on{opacity:1;animation:zpulse 1.6s ease-in-out infinite}
+@keyframes zpulse{50%{box-shadow:0 0 40px rgba(245,197,66,.6),inset 0 0 22px rgba(245,197,66,.25)}}
+.z-under{left:8%;width:84%;top:92%;height:18%;border:0;border-radius:50%;background:radial-gradient(ellipse at center,rgba(245,197,66,.55),transparent 70%);box-shadow:none}
+.z-wheel1,.z-wheel2{top:40.8%;width:17.8%;aspect-ratio:1;border-radius:50%}
+.z-wheel1{left:10%}.z-wheel2{left:73.9%}
+.z-engine{left:1%;top:36%;width:28%;height:36%}
+.z-cabin{left:30%;top:0;width:38%;height:44%}
+.tag{position:absolute;z-index:4;white-space:nowrap;background:#fff;color:var(--ink);font:600 12px/1 var(--sans);padding:9px 13px;border-radius:999px;transform:translate(-50%,-100%);opacity:0;transition:opacity .3s;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tag.on{opacity:1}
+.papers{position:absolute;right:5%;top:6%;display:grid;gap:8px;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s;z-index:3}
+.papers.on{opacity:1;transform:none}
+.paper{background:#fbf9f4;color:#2a2926;font:600 12px var(--sans);padding:12px 16px;border-radius:3px;width:180px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.paper:nth-child(1){transform:rotate(-2deg)}.paper:nth-child(2){transform:rotate(1.5deg)}.paper:nth-child(3){transform:rotate(-1deg)}
+.stamp-sm{position:absolute;right:-10px;bottom:-12px;border:2px solid #c8102e;color:#c8102e;background:rgba(251,249,244,.9);font:800 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:6px 9px;border-radius:4px;transform:rotate(-12deg)}
+.passed{position:absolute;left:50%;top:4%;transform:translate(-50%,8px);opacity:0;transition:opacity .4s,transform .4s;border:2px solid #38d16a;color:#38d16a;background:rgba(56,209,106,.08);font:800 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:999px;z-index:4;white-space:nowrap}
+.passed.on{opacity:1;transform:translate(-50%,0)}
+.lift-foot{width:100%;padding-bottom:22px}
+.checks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.checks li{border-top:2px solid #2a2a2e;padding-top:10px;font-size:12px;color:#6f6d68;transition:color .3s,border-color .3s}
+.checks li b{display:block;font:600 14px/1.25 var(--display);margin-bottom:2px}
+.checks li.done{border-color:#f2f0eb;color:#bdbab4}
+.checks li.done b::after{content:" ✓";color:#38d16a}
+.checks li.active{border-color:#f5c542;color:#fff}
+.check-detail{margin-top:14px;min-height:44px;font-size:14px;color:#cfccc6;max-width:70ch}
+.lift-progress{height:3px;background:#1c1c1f}
+.lift-progress i{display:block;height:100%;width:0;background:#f5c542}
+@media (max-width:760px){.tag{left:50%!important;font-size:11px;padding:8px 11px}.checks{grid-template-columns:repeat(3,minmax(0,1fr))}.checks li{font-size:11px}.checks li b{font-size:12.5px}.papers{right:50%;transform:translate(50%,16px);top:2%}.papers.on{transform:translate(50%,0)}.paper{width:150px;padding:9px 12px}.lift-stage>*{--cw:min(86cqw,150cqh)}.post.p1{left:calc(50% - var(--cw) / 2 - 3cqw)}.post.p2{left:calc(50% + var(--cw) / 2 + 3cqw - 12px)}}
+@media (max-width:760px){.lift-side{flex-direction:column;align-items:flex-end;gap:8px}.lift-skip{margin:0}}
+
+/* ---------- paperwork: document cards with stamps ---------- */
+.docs-sec{background:#e9e6df;overflow:hidden}
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);padding-top:8px}
+@media (max-width:1040px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.docs{grid-template-columns:1fr}}
+.doc{position:relative;background:#fdfcf8;border-radius:3px;padding:20px 20px 18px;transform:rotate(var(--tilt,0deg));box-shadow:0 1px 0 #e3dfd6,0 18px 40px -18px rgba(40,30,10,.35),0 2px 6px rgba(40,30,10,.08);background-image:repeating-linear-gradient(180deg,transparent 0 27px,rgba(70,110,160,.07) 27px 28px);transition:transform .45s cubic-bezier(.2,.75,.15,1),box-shadow .45s}
+.doc::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:20px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.doc:hover{transform:rotate(0) translateY(-6px);box-shadow:0 1px 0 #e3dfd6,0 28px 50px -20px rgba(40,30,10,.45)}
+.doc header{display:flex;justify-content:space-between;gap:10px;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8a857a;padding-bottom:12px;border-bottom:1.5px solid #2a2926}
+.doc h3{font-size:24px;margin:16px 0 12px;letter-spacing:-.02em}
+.doc ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:9px;font-size:13.5px}
+.doc li{display:flex;align-items:baseline;gap:8px}
+.doc li i{flex:1;border-bottom:1.5px dotted #b8b3a8;transform:translateY(-3px)}
+.doc li b{color:#1f6b3a;font-weight:700}
+.doc p{font-size:13.5px;color:#5b5850}
+.doc footer{background:none;overflow:visible;margin-top:22px;padding:10px 0 0;padding-right:96px;border-top:1px solid #d9d4c9;font:italic 500 13px/1.2 Georgia,"Times New Roman",serif;color:#4a463e}
+.stamp{position:absolute;right:12px;bottom:14px;border:3px double #b3261e;color:#b3261e;font:800 15px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;padding:9px 12px 8px;border-radius:6px;transform:rotate(-14deg) scale(1);opacity:.82;mix-blend-mode:multiply;pointer-events:none}
+.docs.armed .stamp{opacity:0;transform:rotate(-14deg) scale(1.9)}
+.docs.armed .doc.in .stamp{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d,0s)}
+@keyframes stamp{0%{opacity:0;transform:rotate(-14deg) scale(1.9)}70%{opacity:.9;transform:rotate(-14deg) scale(.94)}100%{opacity:.82;transform:rotate(-14deg) scale(1)}}
+
+/* ---------- showrooms with photos ---------- */
+.room{padding:0;display:flex;flex-direction:column}
+.room figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:#d8d5ce}
+.room figure img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.room:hover figure img{transform:scale(1.04)}
+.room figure small{position:absolute;left:10px;bottom:8px;font-size:10.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.room .room-body{padding:24px 26px 28px}
+
+/* ---------- sourcing promise ---------- */
+.source-promise{margin-top:28px;border:1px solid var(--line-dark);border-radius:var(--r);padding:20px 22px;background:#141416}
+.source-promise b{display:block;font:700 19px/1.25 var(--display);margin-bottom:8px}
+.source-promise ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;font-size:14px;color:#d9d6d0}
+.source-promise li{padding-left:22px;position:relative}
+.source-promise li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:2px;background:var(--accent)}
+.src-badge{display:inline-block;font:700 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:#fff;padding:6px 9px;border-radius:999px;margin-bottom:12px}
+
+/* ---------- filters + grid ---------- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
+.seg{display:inline-flex;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:0 16px;height:36px;border-radius:999px;font:600 13px var(--sans);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.toolbar select{height:46px;border-radius:999px;border:1px solid var(--line);background:var(--white);padding:0 38px 0 18px;font:600 13px var(--sans);color:var(--ink);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230b0b0c' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer}
+.toolbar .count{margin-left:auto;color:var(--muted);font-size:13px}
+.toolbar .clear{background:none;border:0;font:600 13px var(--sans);text-decoration:underline;cursor:pointer;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
+@media (max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.toolbar .count{margin-left:0;width:100%}}
+.card{display:flex;flex-direction:column;gap:16px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r);background:#e7e5e0}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.045)}
+.card .tag{position:absolute;left:12px;top:12px;font:600 11px/1 var(--sans);letter-spacing:.06em;background:rgba(255,255,255,.92);color:var(--ink);padding:7px 10px;border-radius:999px}
+.card .explore{position:absolute;right:12px;bottom:12px;font:600 12px/1 var(--sans);background:var(--ink);color:#fff;padding:9px 13px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.3s}
+.card:hover .explore,.card:focus-visible .explore{opacity:1;transform:none}
+@media (hover:none){.card .explore{opacity:1;transform:none}}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:24px;line-height:1.1;letter-spacing:-.025em}
+.card .yr{font-size:13px;color:var(--muted);margin-top:4px}
+.card .price{font:700 20px/1 var(--display);white-space:nowrap}
+.specline{display:flex;flex-wrap:wrap;gap:6px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.specline span:not(:last-child)::after{content:"·";margin:0 9px;color:#c2bfb8}
+.empty{padding:56px 24px;text-align:center;border:1px dashed #cfccc5;border-radius:var(--r);color:var(--muted)}
+.empty h3{font-size:28px;color:var(--ink);margin-bottom:8px}
+
+/* ---------- dark band sections ---------- */
+.dark{background:var(--ink);color:var(--white)}
+.dark .label{color:var(--muted-dark)}
+.dark .sec-head p{color:var(--muted-dark)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.panel{background:var(--white);color:var(--ink);border-radius:var(--r);padding:clamp(20px,3vw,36px)}
+.panel.on-dark{background:var(--ink-2);color:var(--white);border:1px solid var(--line-dark)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+@media (max-width:520px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field label{font:600 12px var(--sans);color:var(--muted)}
+.on-dark .field label{color:var(--muted-dark)}
+.field input,.field select,.field textarea{width:100%;height:48px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px var(--sans)}
+.on-dark .field input,.on-dark .field select,.on-dark .field textarea{background:#0f0f11;border-color:var(--line-dark);color:var(--white)}
+.field textarea{height:auto;min-height:92px;padding:12px 14px;resize:vertical}
+.field.invalid input,.field.invalid select{border-color:var(--err)}
+.err-msg{color:var(--err);font-size:12.5px}
+.on-dark .err-msg{color:#f0a493}
+.form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;flex-wrap:wrap}
+.form-foot small{color:var(--muted);font-size:12px;max-width:42ch}
+.on-dark .form-foot small{color:var(--muted-dark)}
+.success{margin-top:18px;padding:16px 18px;border-radius:var(--r);border:1px solid var(--ok);background:rgba(47,122,69,.08)}
+.success b{display:block;margin-bottom:2px}
+.steps{display:grid;gap:28px;margin-top:40px;max-width:460px}
+.steps>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:start}
+.steps>div>div{padding-top:2px}
+.steps i{font:700 13px/44px var(--display);font-style:normal;text-align:center;border:1px solid var(--line-dark);border-radius:50%;height:44px}
+.steps strong{display:block;font:600 17px/1.3 var(--display);margin-bottom:4px}
+.steps p{color:var(--muted-dark);font-size:14px}
+
+.calc{display:grid;gap:22px}
+.slider label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:10px}
+.slider label b{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.emi-out{display:flex;justify-content:space-between;align-items:end;gap:16px;border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap}
+.emi-out .big{font:800 48px/1 var(--display);letter-spacing:-.04em}
+.emi-out small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.emi-break{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+.emi-break b{color:var(--ink)}
+
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.why div{padding:26px 24px 0 0}
+.why h3{font-size:24px;margin:12px 0 10px}
+.why p{color:var(--muted);font-size:14px}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr;row-gap:24px}}
+@media (max-width:520px){.why{grid-template-columns:1fr}}
+
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.quotes figure{margin:0;padding:28px;background:var(--white);border-radius:var(--r);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.quotes blockquote{margin:0;font:500 20px/1.4 var(--display);letter-spacing:-.015em}
+.quotes figcaption{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted);padding-top:20px;border-top:1px solid var(--line)}
+.quotes figcaption b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.quotes .ava{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:var(--pos,50% 50%);flex:none;box-shadow:0 0 0 3px var(--white),0 0 0 4px var(--line)}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}}
+
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.room{background:var(--paper);padding:28px}
+.room h3{font-size:30px;margin:10px 0}
+.room p{color:var(--muted);font-size:14px}
+.room .hrs{margin-top:16px;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--ink)}
+@media (max-width:900px){.rooms{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:var(--white);padding-top:72px;overflow:hidden}
+.foot-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid var(--line-dark);font-size:14px;color:var(--muted-dark)}
+.foot-top b{color:var(--white);display:block;margin-bottom:8px;font-weight:600}
+.foot-word{font:900 clamp(64px,19vw,300px)/.78 var(--display);letter-spacing:-.07em;white-space:nowrap;margin:28px 0 0 -.05em;color:var(--white)}
+.credits{font-size:11.5px;color:#7d7b76;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+.credits summary{cursor:pointer;color:var(--muted-dark);font-weight:600;font-size:12px}
+.credits ul{columns:2 320px;padding:12px 0 0;margin:0;list-style:none}
+.credits li{break-inside:avoid;margin-bottom:6px}
+.credits a{color:#a9a6a0}
+.owner-btn{background:none;border:1px solid var(--line-dark);color:var(--muted-dark);border-radius:999px;height:34px;padding:0 14px;font:600 12px var(--sans);cursor:pointer}
+
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:none;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+@media (max-width:720px){.fab{display:inline-flex;transition:opacity .3s,transform .3s}.fab.away,.rev-on .fab{opacity:0;transform:translateY(20px);pointer-events:none}}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.modal[hidden]{display:none!important}
+.m-top{display:flex;align-items:center;gap:16px;padding:14px var(--gr) 14px var(--gl);border-bottom:1px solid var(--line);background:var(--white)}
+.m-top .t{flex:1;min-width:0}
+.m-top h2{font-size:clamp(22px,2.6vw,32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-top .t span{font-size:13px;color:var(--muted)}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.iconbtn:hover{border-color:var(--ink)}
+.m-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px}
+@media (max-width:1000px){.m-body{grid-template-columns:1fr;overflow:auto}}
+.m-main{display:flex;flex-direction:column;min-height:0;min-width:0}
+.tabs{display:flex;gap:6px;padding:12px var(--gl) 12px;overflow-x:auto}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--white);border-radius:999px;height:38px;padding:0 16px;font:600 13px var(--sans);color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.tabpanel{flex:1;min-height:0;position:relative;padding:0 var(--gl) var(--gl)}
+@media (max-width:1000px){.tabpanel{flex:none}}
+.m-aside{background:var(--white);border-left:1px solid var(--line);overflow:auto;padding:26px var(--gr) 32px 26px;display:flex;flex-direction:column;gap:22px}
+@media (max-width:1000px){.m-aside{border-left:0;border-top:1px solid var(--line);padding:26px var(--gr) calc(32px + env(safe-area-inset-bottom,0px)) var(--gl)}}
+.m-aside .price{font:800 40px/1 var(--display);letter-spacing:-.04em}
+.m-aside .emi{font-size:13px;color:var(--muted);margin-top:8px}
+.kv{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.kv div{padding:12px 0;border-bottom:1px solid var(--line)}
+.kv div:nth-child(odd){padding-right:12px}
+.kv span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.kv b{font-weight:600;font-size:14px}
+.desc p{color:#3c3b38;font-size:14.5px;margin-bottom:12px}
+.feat{display:flex;flex-wrap:wrap;gap:6px}
+.feat span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+
+/* explorer */
+.explorer{position:relative;height:100%;min-height:420px;border-radius:var(--r);overflow:hidden;background:#111}
+@media (max-width:1000px){.explorer{height:auto;aspect-ratio:4/3;min-height:0}}
+.stage{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.2,.75,.15,1)}
+.stage img{width:100%;height:100%;object-fit:cover}
+.hs{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border:0;padding:0;background:none;cursor:pointer;z-index:3;transition:opacity .3s}
+.hs::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.hs::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid #fff;animation:pulse 2.4s ease-out infinite}
+.hs .lbl{position:absolute;left:34px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:#fff;font:600 12px/1 var(--sans);padding:8px 11px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.hs.flip .lbl{left:auto;right:34px}
+.hs:hover .lbl,.hs:focus-visible .lbl{opacity:1}
+.hs.on::before{background:var(--accent)}
+.explorer.zoomed .hs:not(.on){opacity:0;pointer-events:none}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.ex-hint{position:absolute;left:14px;top:14px;z-index:4;font:600 12px var(--sans);color:#fff;background:rgba(0,0,0,.5);padding:8px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.ex-credit{position:absolute;left:14px;bottom:12px;z-index:4;font-size:11px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px rgba(0,0,0,.7);max-width:60%}
+.ex-tools{position:absolute;right:14px;bottom:12px;z-index:4;display:flex;gap:8px}
+.ex-tools .btn{height:36px;font-size:12px;background:rgba(255,255,255,.95);color:var(--ink);border-color:transparent}
+#tp-explore>.detail{position:absolute;top:14px;right:calc(var(--gl) + 14px);bottom:calc(var(--gl) + 60px);width:min(360px,calc(100% - 28px));background:var(--white);border-radius:var(--r);z-index:5;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:slide .45s cubic-bezier(.2,.75,.15,1)}
+@keyframes slide{from{opacity:0;transform:translateX(16px)}}
+.detail .dimg{position:relative;aspect-ratio:4/3;background:#ddd}
+.detail .dimg img{width:100%;height:100%;object-fit:cover}
+.detail .dimg small{position:absolute;left:10px;bottom:8px;font-size:10.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.detail .dbody{padding:18px 20px 20px}
+.detail h3{font-size:26px;margin:6px 0 4px}
+.detail .sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:0;font-size:13.5px}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;font-weight:600;text-align:right}
+.detail .note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:#3c3b38}
+.detail .x{position:absolute;top:10px;right:10px;width:36px;height:36px;z-index:2;background:rgba(255,255,255,.95);border:0}
+@media (max-width:1000px){#tp-explore>.detail{position:relative;top:auto;right:auto;bottom:auto;width:auto;margin-top:12px;box-shadow:none;border:1px solid var(--line);overflow:visible}}
+@media (max-width:620px){.ex-tools{bottom:auto;top:12px}.ex-hint{top:auto;bottom:34px}}
+
+.gallery{display:grid;gap:10px}
+.gallery .main{position:relative;border-radius:var(--r);overflow:hidden;background:#111;aspect-ratio:16/10}
+.gallery .main img{width:100%;height:100%;object-fit:cover}
+.gallery .main small{position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.thumbs{display:flex;gap:8px;overflow-x:auto}
+.thumbs button{flex:none;width:120px;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#ddd}
+.thumbs button[aria-current="true"]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.specs{overflow:auto;max-height:100%}
+@media (max-width:1000px){.specs{max-height:none}}
+.spec-group{margin-bottom:30px}
+.spec-group h3{font-size:22px;margin-bottom:8px}
+.spec-table{width:100%;border-collapse:collapse;font-size:14px}
+.spec-table th,.spec-table td{padding:11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.spec-table th{font-weight:500;color:var(--muted);width:42%;padding-right:12px}
+.spec-table td{font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:300;background:var(--ink);color:#fff;padding:13px 18px;border-radius:999px;font-weight:600;font-size:14px;max-width:calc(100% - 32px)}
+.leads-table{width:100%;border-collapse:collapse;font-size:13px}
+.leads-table th,.leads-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.leads-table th{font-weight:600;color:var(--muted)}
+</style>
+
+<div class="curtain" id="curtain" aria-hidden="true"><div class="m">GARAGE 34<span class="bar"><i></i></span></div></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top"><i>34</i>GARAGE</a>
+    <nav aria-label="Main">
+      <a href="#collection">Collection</a>
+      <a href="#sell">Sell</a>
+      <a href="#finance">Finance</a>
+      <a href="#showrooms">Showrooms</a>
+    </nav>
+    <div class="navicons">
+      <button class="navicon" id="open-compare" type="button" aria-label="Compare cars" title="Compare cars"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M4 12h16M4 18h7"/><path d="M17 3l3 3-3 3"/></svg></button>
+      <button class="navicon" id="open-saved" type="button" aria-label="Saved cars" title="Saved cars"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.5 6.6 4.5c2.1 0 3.4 1.2 4.1 2.4l1.3 1.8 1.3-1.8c.7-1.2 2-2.4 4.1-2.4 3.6 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z"/></svg><span class="count-badge num" id="saved-count" hidden>0</span></button>
+    </div>
+    <a class="btn solid sm" href="#enquire" data-intent="Viewing">Book a viewing</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Garage 34" style="padding:0">
+    <img class="poster" src="media/intro-poster.jpg" alt="" id="hero-poster">
+    <video id="hero-video" muted playsinline preload="auto" poster="media/intro-poster.jpg" aria-hidden="true">
+      <source src="media/intro.mp4" type="video/mp4">
+    </video>
+    <button class="vid-ctrl" id="vid-ctrl" type="button" aria-label="Pause the intro film" title="Pause film"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+    <div class="hero-inner">
+      <div class="wrap">
+        <div class="hero-top">
+          <p>Pre-owned supercars and luxury SUVs, inspected on 150 points and delivered anywhere in India.</p>
+          <div class="ctas"><a class="btn light" href="#collection">Browse the collection</a><a class="btn ghost-light" href="#sell">Sell your car</a></div>
+        </div>
+        <h1 class="wordmark" aria-label="Garage 34"><span>G</span><span>A</span><span>R</span><span>A</span><span>G</span><span>E</span><span class="gap"></span><span>3</span><span>4</span></h1>
+        <div class="hero-meta"><span>Mumbai · Delhi NCR · Bengaluru</span><span>Est. 2014</span><span class="num">1,240+ cars delivered</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="brands" role="group" aria-label="Shop by brand"><div class="marquee" id="brands"></div></div>
+
+  <section class="spot" aria-labelledby="spot-h">
+    <div class="wrap">
+      <div>
+        <div class="label">Just arrived</div>
+        <h2 id="spot-h" style="margin-top:14px">Huracán EVO.<br>4,200 km.</h2>
+        <p class="lede">A single-owner Arancio Xanto EVO with a naturally aspirated V10, the front lift system and a glass engine cover. Open it in the explorer to see the engine, the cabin and the wheels up close.</p>
+        <div class="facts"><div><b class="num">631</b><span>bhp</span></div><div><b class="num">2.9 s</b><span>0–100 km/h</span></div><div><b class="num">₹3.1 Cr</b><span>on-road</span></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" type="button" data-open="hur-21">Explore this car</button><a class="btn" href="#enquire" data-car="hur-21">Enquire</a></div>
+      </div>
+      <figure><img src="media/cars/hur-ext.webp" alt="Orange Lamborghini Huracán EVO, front three-quarter view" id="spot-img"><figcaption id="spot-cap"></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="lift" id="inspect" aria-labelledby="lift-h">
+    <div class="lift-track" id="lift-track">
+      <div class="lift-sticky">
+        <div class="wrap lift-head">
+          <div><div class="label">Behind the 150 points</div><h2 id="lift-h">Every car goes up before it goes out.</h2></div>
+          <div class="lift-side"><div class="lift-count" aria-live="off"><b class="num" id="lift-count">0</b><span>of 150 checks</span></div><button class="lift-skip" id="lift-skip" type="button">Skip</button></div>
+        </div>
+        <div class="lift-stage" id="lift-stage" aria-hidden="true">
+          <div class="bay"><i class="led l1"></i><i class="led l2"></i></div>
+          <div class="post p1"></div><div class="post p2"></div>
+          <div class="rig" id="rig">
+            <div class="car-body" id="car-body">
+              <img class="car-img" src="media/lift-car.webp" alt="">
+              <span class="wheel w1"><img src="media/lift-car.webp" alt=""></span>
+              <span class="wheel w2"><img src="media/lift-car.webp" alt=""></span>
+              <span class="scan" id="scan"></span>
+              <span class="zone z-under"></span>
+              <span class="zone z-wheel1"></span><span class="zone z-wheel2"></span>
+              <span class="zone z-engine"></span>
+              <span class="zone z-cabin"></span>
+              <span class="tag" id="lift-tag"></span>
+            </div>
+            <div class="arms"><i></i><i></i></div>
+          </div>
+          <div class="papers" id="papers"><div class="paper">RTO · Form 29/30</div><div class="paper">Insurance claims</div><div class="paper">Service records</div><span class="stamp-sm">Verified</span></div>
+          <div class="floor"><div class="reflect" id="reflect"><img src="media/lift-car.webp" alt=""></div></div>
+          <div class="shadow" id="shadow"></div>
+          <div class="passed" id="passed">Passed · Ready for you</div>
+        </div>
+        <div class="wrap lift-foot">
+          <ol class="checks" id="checks"></ol>
+          <p class="check-detail" id="check-detail" aria-live="polite">Next car coming in…</p>
+        </div>
+        <div class="lift-progress"><i id="lift-bar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection" aria-labelledby="col-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label">The collection</div><h2 id="col-h" style="margin-top:14px">In the showroom now</h2></div>
+        <p>On-road prices, including RTO transfer. Open any car to explore it: tap the points on the photo to look at the engine, cabin, boot and wheels.</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Body type" id="seg-body">
+          <button type="button" data-body="" aria-pressed="true">All</button><button type="button" data-body="suv" aria-pressed="false">SUV</button><button type="button" data-body="coupe" aria-pressed="false">Coupé</button><button type="button" data-body="sedan" aria-pressed="false">Sedan</button>
+        </div>
+        <label class="sr" for="f-fuel">Fuel</label><select id="f-fuel"><option value="">Any fuel</option><option>Petrol</option><option>Diesel</option><option>Electric</option><option>Petrol Hybrid</option></select>
+        <label class="sr" for="f-price">Price</label><select id="f-price"><option value="">Any price</option><option value="0-15000000">Under ₹1.5 Cr</option><option value="15000000-30000000">₹1.5 – 3 Cr</option><option value="30000000-999999999">Above ₹3 Cr</option></select>
+        <label class="sr" for="f-state">Registration state</label><select id="f-state"><option value="">Any state</option></select>
+        <label class="sr" for="f-sort">Sort</label><select id="f-sort"><option value="new">Newest arrivals</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="km">Lowest km</option><option value="yr">Newest year</option></select>
+        <span class="count num" id="count"></span>
+        <button class="clear" type="button" id="clear">Clear</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden><h3>No cars match these filters</h3><p>Try a wider price range, or <a href="#enquire">tell us what you're after</a> and we'll source it.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="quiz-sec" aria-labelledby="quiz-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label">Find your match</div><h2 id="quiz-h" style="margin-top:14px">Five questions. One car.</h2></div>
+        <p>Tell us how you drive and we'll match you with the right car from the showroom floor. It takes about 20 seconds.</p>
+      </div>
+      <div class="quiz" id="quiz-box">
+        <div class="quiz-progress" aria-hidden="true"><i id="quiz-bar"></i></div>
+        <div id="quiz-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sell" class="dark" aria-labelledby="sell-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label">Sell or trade in</div><h2 id="sell-h" style="margin-top:14px">What's your car worth?</h2></div>
+        <p>Any make, any model, from a Swift to a Cullinan. Get an instant estimate, see what it does to the price of your next car, then lock in a firm offer. An offer in 24 hours, paid in 48.</p>
+      </div>
+      <form class="sell-box" id="sell-form" novalidate data-type="Sell">
+        <input type="hidden" name="estimate" id="s-estimate">
+        <div class="sb-col">
+          <div class="sb-step"><i>1</i>Your car</div>
+          <div class="form-grid">
+            <div class="field"><label for="s-make">Make</label><select id="s-make" name="make"></select><span class="err-msg"></span></div>
+            <div class="field"><label for="s-model">Model</label><select id="s-model" name="model"></select><span class="err-msg"></span></div>
+            <div class="field full" id="other-make-row" hidden><label for="s-make-other">Which make?</label><input id="s-make-other" name="makeOther" placeholder="e.g. Ford" autocomplete="off" disabled><span class="err-msg"></span></div>
+            <div class="field full" id="other-model-row" hidden><label for="s-model-other">Which model?</label><input id="s-model-other" name="modelOther" placeholder="e.g. EcoSport Titanium" autocomplete="off" disabled><span class="err-msg"></span></div>
+            <div class="field"><label for="s-year">Year</label><select id="s-year" name="year"></select><span class="err-msg"></span></div>
+            <div class="field"><label for="s-fuel">Fuel</label><select id="s-fuel" name="fuel"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Hybrid</option><option>Electric</option></select></div>
+            <div class="field full"><label for="s-km">Km driven <b id="s-km-v" class="num" style="color:#fff;font-weight:600"></b></label><input type="range" id="s-km" name="km" min="0" max="200000" step="1000" value="35000"></div>
+          </div>
+        </div>
+        <div class="sb-col sb-est">
+          <div class="sb-step"><i>2</i>Your estimate</div>
+          <div class="est-val num" id="e-val">–</div>
+          <p class="est-note" id="e-note"></p>
+          <div class="toward">
+            <div class="field"><label for="e-target">Put it toward</label><select id="e-target"></select></div>
+            <div class="toward-out num" id="e-toward"></div>
+          </div>
+        </div>
+        <div class="sb-col sb-contact">
+          <div class="sb-step"><i>3</i>Lock in a firm offer</div>
+          <div class="sb-fields">
+            <div class="field"><label for="s-name">Your name</label><input id="s-name" name="name" required autocomplete="name"><span class="err-msg"></span></div>
+            <div class="field"><label for="s-phone">Mobile number</label><input id="s-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="10-digit mobile"><span class="err-msg"></span></div>
+            <div class="field"><label for="s-city">City</label><select id="s-city" name="city" required><option value="">Choose city</option><option>Mumbai</option><option>Pune</option><option>Delhi NCR</option><option>Bengaluru</option><option>Hyderabad</option><option>Chennai</option><option>Ahmedabad</option><option>Chandigarh</option><option>Kolkata</option><option>Other</option></select><span class="err-msg"></span></div>
+            <button class="btn light" type="submit">Get my firm offer</button>
+          </div>
+          <small class="sb-fine">We only use your number to share the valuation. An evaluator confirms the price at a free doorstep inspection.</small>
+          <div class="success" hidden role="status"></div>
+        </div>
+      </form>
+      <div class="steps steps-row">
+        <div><i>01</i><div><strong>Share the basics</strong><p>Make, model, year and km. It takes about a minute.</p></div></div>
+        <div><i>02</i><div><strong>Doorstep inspection</strong><p>An evaluator comes to you and checks the car, its paperwork and its service records.</p></div></div>
+        <div><i>03</i><div><strong>Same-day transfer</strong><p>We clear any loan, handle the RTO transfer and pay into your account.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="finance" aria-labelledby="fin-h">
+    <div class="wrap split">
+      <div>
+        <div class="label">Finance</div>
+        <h2 id="fin-h" style="font-size:clamp(38px,5vw,72px);line-height:.95;margin-top:14px">Know your EMI before you visit.</h2>
+        <p style="color:var(--muted);margin-top:18px;max-width:44ch;font-size:16px">Pre-owned luxury loans with HDFC, ICICI, Kotak and Axis: up to 85% funding, up to 7 years, and approval in 24 hours. Rates shown are indicative.</p>
+      </div>
+      <div class="panel calc">
+        <div class="slider"><label for="c-price">Car price <b id="c-price-v" class="num"></b></label><input type="range" id="c-price" min="5000000" max="60000000" step="500000" value="31000000"></div>
+        <div class="slider"><label for="c-down">Down payment <b id="c-down-v" class="num"></b></label><input type="range" id="c-down" min="15" max="80" step="5" value="25"></div>
+        <div class="slider"><label for="c-ten">Tenure <b id="c-ten-v" class="num"></b></label><input type="range" id="c-ten" min="12" max="84" step="12" value="60"></div>
+        <div class="slider"><label for="c-rate">Interest rate <b id="c-rate-v" class="num"></b></label><input type="range" id="c-rate" min="8" max="14" step="0.25" value="9.5"></div>
+        <div class="emi-out"><div><small>Monthly EMI</small><div class="big num" id="c-emi"></div></div><div class="emi-break"><span>Loan <b id="c-loan" class="num"></b></span><span>Interest <b id="c-int" class="num"></b></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="docs-sec" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label">Why Garage 34</div><h2 id="why-h" style="margin-top:14px">Paperwork done before you arrive</h2></div>
+        <p>Every car comes with a file. These are the four documents you get before you pay a token, each signed by the person responsible.</p>
+      </div>
+      <div class="docs" id="docs">
+        <article class="doc" style="--tilt:-1.6deg">
+          <header><span>G34 · Form 01</span><span>Inspection</span></header>
+          <h3>150 points, signed</h3>
+          <ul><li><span>Paint depth, every panel</span><i></i><b>✓</b></li><li><span>OBD and cold start</span><i></i><b>✓</b></li><li><span>Underbody on a lift</span><i></i><b>✓</b></li></ul>
+          <p>The full report, with photos, is yours to keep.</p>
+          <footer><span>Signed: Head of inspection</span></footer>
+          <span class="stamp">Verified</span>
+        </article>
+        <article class="doc" style="--tilt:1.2deg">
+          <header><span>G34 · Form 02</span><span>History</span></header>
+          <h3>Nothing hidden</h3>
+          <ul><li><span>Dealer service records</span><i></i><b>✓</b></li><li><span>Insurance claim history</span><i></i><b>✓</b></li><li><span>RTO ownership and fines</span><i></i><b>✓</b></li></ul>
+          <p>Shared before you pay a token, not after.</p>
+          <footer><span>Signed: Documentation desk</span></footer>
+          <span class="stamp">Cleared</span>
+        </article>
+        <article class="doc" style="--tilt:-.8deg">
+          <header><span>G34 · Form 03</span><span>Delivery</span></header>
+          <h3>Enclosed, anywhere</h3>
+          <ul><li><span>Covered carrier</span><i></i><b>✓</b></li><li><span>NOC and re-registration</span><i></i><b>✓</b></li><li><span>40+ cities</span><i></i><b>✓</b></li></ul>
+          <p>Delivered to your door, with the paperwork in the glovebox.</p>
+          <footer><span>Signed: Logistics</span></footer>
+          <span class="stamp">Insured</span>
+        </article>
+        <article class="doc" style="--tilt:1.6deg">
+          <header><span>G34 · Form 04</span><span>Buy-back</span></header>
+          <h3>A price you can plan on</h3>
+          <ul><li><span>Written offer</span><i></i><b>✓</b></li><li><span>Valid up to 3 years</span><i></i><b>✓</b></li><li><span>Agreed at purchase</span><i></i><b>✓</b></li></ul>
+          <p>You know what the car will be worth before you drive it home.</p>
+          <footer><span>Signed: Director, Garage 34</span></footer>
+          <span class="stamp">Guaranteed</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" aria-label="Customer stories">
+    <div class="wrap quotes">
+      <figure><blockquote>“I looked through the Cayenne's cabin on my phone the night before. The car in the showroom matched it exactly.”</blockquote><figcaption><img class="ava" src="media/cars/cay-ext.webp" alt="" style="--pos:58% 55%"><span><b>Rohan</b>Pune · Cayenne Coupé</span></figcaption></figure>
+      <figure><blockquote>“Moving a car from Karnataka to Maharashtra usually takes weeks. They had the NOC and the new plates sorted in ten days.”</blockquote><figcaption><img class="ava" src="media/cars/p911-ext.webp" alt="" style="--pos:55% 55%"><span><b>Meera</b>Mumbai · 911 Carrera S</span></figcaption></figure>
+      <figure><blockquote>“I sold my M340i and bought the M4 the same afternoon. One valuation, one loan, one set of papers.”</blockquote><figcaption><img class="ava" src="media/cars/m4-ext.webp" alt="" style="--pos:62% 55%"><span><b>Karan</b>Ahmedabad · M4 Competition</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="showrooms" style="padding-top:0" aria-labelledby="sr-h">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="label">Showrooms</div><h2 id="sr-h" style="margin-top:14px">Come and sit in one</h2></div><p>Private viewings by appointment, including after hours.</p></div>
+      <div class="rooms">
+        <div class="room"><figure><img src="media/showrooms/mumbai.webp" alt="Showroom interior with a grey grand tourer under soft lighting" loading="lazy"><small data-credit="showroom-mumbai.webp"></small></figure><div class="room-body"><span class="label">Mumbai</span><h3>Lower Parel</h3><p>Ground floor, Mill Compound, Senapati Bapat Marg, Lower Parel, Mumbai 400013</p><p class="hrs">MON–SUN · 10:30–20:00</p></div></div>
+        <div class="room"><figure><img src="media/showrooms/gurugram.webp" alt="Showroom interior with a red supercar on a polished floor" loading="lazy"><small data-credit="showroom-gurugram.webp"></small></figure><div class="room-body"><span class="label">Delhi NCR</span><h3>Gurugram</h3><p>Plot 34, Sector 44 Institutional Area, Golf Course Road, Gurugram 122003</p><p class="hrs">MON–SUN · 10:30–20:00</p></div></div>
+        <div class="room"><figure><img src="media/showrooms/bengaluru.webp" alt="Bright showroom interior with a green coupé on display" loading="lazy"><small data-credit="showroom-bengaluru.webp"></small></figure><div class="room-body"><span class="label">Bengaluru</span><h3>Indiranagar</h3><p>100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038</p><p class="hrs">TUE–SUN · 11:00–20:00</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquire" class="dark" aria-labelledby="enq-h">
+    <div class="wrap split">
+      <div>
+        <div class="label">Enquire</div>
+        <h2 id="enq-h" style="font-size:clamp(38px,5vw,72px);line-height:.95;margin-top:14px">Name the car. If it's not here, we'll find it.</h2>
+        <p style="color:var(--muted-dark);margin-top:18px;max-width:46ch;font-size:16px">Book a test drive or ask for an inspection report. Or tell us about a car you can't see on this site, and we'll call within the hour.</p>
+        <div class="source-promise">
+          <span class="src-badge">Car sourcing</span>
+          <b>Not in our collection? We'll source it for you.</b>
+          <p style="color:var(--muted-dark);font-size:14px">Tell us the make, model, spec, colour and budget. Our sourcing team finds it across India or imports it, then runs the same 150-point inspection before handing it over. Most cars arrive in 2–6 weeks.</p>
+          <ul><li>Any make or model, new-ish or classic</li><li>Indian-registered or imported, with all paperwork handled</li><li>No fee unless we find your car</li></ul>
+          <button class="btn ghost-light sm" type="button" id="src-start" style="margin-top:16px">Find a car for me</button>
+        </div>
+        <p style="margin-top:28px;font:700 22px var(--display);user-select:all">+91 81088 16497</p>
+        <p style="color:var(--muted-dark);user-select:all">drive@garage34.in</p>
+      </div>
+      <form class="panel" id="lead-form" novalidate data-type="Buy">
+        <div class="form-grid">
+          <div class="field"><label for="l-name">Your name</label><input id="l-name" name="name" required autocomplete="name"><span class="err-msg"></span></div>
+          <div class="field"><label for="l-phone">Mobile number</label><input id="l-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="10-digit mobile"><span class="err-msg"></span></div>
+          <div class="field full"><label for="l-email">Email (optional)</label><input id="l-email" name="email" type="email" autocomplete="email"><span class="err-msg"></span></div>
+          <div class="field full"><label for="l-car">Car you're interested in</label><select id="l-car" name="car"><option value="">Not decided yet</option><option value="source">A car that isn't listed: find it for me</option></select></div>
+          <div class="field full" id="src-row" hidden><label for="l-source">Which car should we find?</label><input id="l-source" name="sourceCar" placeholder="e.g. 2022 Porsche 911 GT3, white, under 25,000 km" autocomplete="off" disabled><span class="err-msg"></span></div>
+          <div class="field"><label for="l-intent">I'd like to</label><select id="l-intent" name="intent"><option>Enquire</option><option>Test drive</option><option>Viewing</option><option>Source a car</option></select></div>
+          <div class="field"><label for="l-budget">Budget</label><select id="l-budget" name="budget"><option value="">Flexible</option><option>Under ₹1.5 Cr</option><option>₹1.5 – 3 Cr</option><option>Above ₹3 Cr</option></select></div>
+          <div class="field full"><label for="l-time">Best time to call</label><select id="l-time" name="time"><option>Anytime</option><option>Morning (10–1)</option><option>Afternoon (1–5)</option><option>Evening (5–8)</option></select></div>
+          <div class="field full"><label for="l-msg">Message (optional)</label><textarea id="l-msg" name="message" rows="3" placeholder="e.g. Looking to trade in my 2019 GLE"></textarea></div>
+        </div>
+        <div class="form-foot"><small>By sending this you agree to a call or WhatsApp from Garage 34 about this enquiry.</small><button class="btn solid" type="submit">Request a callback</button></div>
+        <div class="success" hidden role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div><b>Garage 34</b>Pre-owned luxury cars<br>Mumbai · Delhi NCR · Bengaluru</div>
+      <div><b>Visit</b>By appointment, 7 days a week<br>+91 81088 16497</div>
+      <div><b>Explore</b><a href="#collection">Collection</a> · <a href="#sell">Sell</a> · <a href="#finance">Finance</a></div>
+      <div><button class="owner-btn" id="owner-btn" type="button" hidden>View leads</button></div>
+    </div>
+    <div class="foot-word" aria-hidden="true">GARAGE 34</div>
+    <details class="credits"><summary>Photo credits</summary><p style="margin-top:10px">Car photographs are from Wikimedia Commons and are used under the licences shown. Intro film supplied by Garage 34. Brand logos from Simple Icons (CC0); each logo is a trademark of its owner. Customer avatars show the car each customer bought.</p><ul id="credit-list"></ul></details>
+  </div>
+</footer>
+
+<a class="btn solid fab" href="#enquire">Enquire</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+  <div class="m-top">
+    <div class="t"><span id="m-sub"></span><h2 id="m-title"></h2></div>
+    <button class="iconbtn" id="m-close" type="button" aria-label="Close car details" title="Close (Esc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="m-body">
+    <div class="m-main">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="t-explore" aria-selected="true" aria-controls="tp-explore">Explore</button>
+        <button class="tab" role="tab" id="t-gallery" aria-selected="false" aria-controls="tp-gallery">Gallery</button>
+        <button class="tab" role="tab" id="t-specs" aria-selected="false" aria-controls="tp-specs">Specifications</button>
+      </div>
+      <div class="tabpanel" id="tp-explore" role="tabpanel" aria-labelledby="t-explore">
+        <div class="explorer" id="explorer">
+          <div class="stage" id="stage"><img id="ex-img" alt=""></div>
+          <span class="ex-hint" id="ex-hint">Tap a point to look closer</span>
+          <small class="ex-credit" id="ex-credit"></small>
+          <div class="ex-tools"><button class="btn sm" type="button" id="ex-reset" hidden>Back to full car</button></div>
+        </div>
+        <div class="detail" id="detail" hidden role="region" aria-live="polite"></div>
+      </div>
+      <div class="tabpanel" id="tp-gallery" role="tabpanel" aria-labelledby="t-gallery" hidden>
+        <div class="gallery"><div class="main"><img id="g-main" alt=""><small id="g-cap"></small></div><div class="thumbs" id="g-thumbs"></div></div>
+      </div>
+      <div class="tabpanel" id="tp-specs" role="tabpanel" aria-labelledby="t-specs" hidden><div class="specs" id="specs"></div></div>
+    </div>
+    <aside class="m-aside" id="m-aside"></aside>
+  </div>
+</div>
+
+<div class="modal" id="leads-modal" role="dialog" aria-modal="true" aria-labelledby="lm-title" hidden>
+  <div class="m-top"><div class="t"><span>Owner view</span><h2 id="lm-title">Leads</h2></div><button class="iconbtn" id="lm-close" type="button" aria-label="Close leads"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div style="overflow:auto;padding:20px var(--gr) 20px var(--gl)"><div id="leads-body" style="overflow-x:auto"></div></div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="saved-drawer" role="dialog" aria-modal="true" aria-labelledby="sd-title" hidden>
+  <div class="drawer-top"><div><span class="label">Your shortlist</span><h2 id="sd-title">Saved cars</h2></div><button class="iconbtn" id="sd-close" type="button" aria-label="Close saved cars"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer-list" id="sd-list"></div>
+  <div class="drawer-foot" id="sd-foot">
+    <button class="btn solid" type="button" id="sd-compare">Compare these</button>
+    <a class="btn" id="sd-wa" target="_blank" rel="noopener" href="#">Send to WhatsApp</a>
+    <button class="btn" type="button" id="sd-enquire">Enquire about these</button>
+  </div>
+</aside>
+
+<div class="modal" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title" hidden>
+  <div class="m-top"><div class="t"><span>Up to three cars, side by side</span><h2 id="cm-title">Compare</h2></div><button class="iconbtn" id="cm-close" type="button" aria-label="Close comparison"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="cmp-wrap"><div class="cmp" id="cmp"></div></div>
+</div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+
+<script>
+/* Hotspot positions are percentages of each car's main photo (x, y). */
+const CARS = [
+{id:"hur-21",key:"hur",make:"Lamborghini",model:"Huracán EVO",variant:"5.2 V10 AWD",year:2021,regYear:2021,price:31000000,km:4200,fuel:"Petrol",trans:"7-speed LDF dual-clutch",drive:"AWD",body:"coupe",engineAt:"rear",doors:2,seats:2,
+ engine:{name:"V10",cc:5204,layout:"Mid-mounted, longitudinal",induction:"Naturally aspirated",bhp:631,nm:600,zero:2.9,top:325},
+ paint:"Arancio Xanto",interior:"Nero Ade leather with Verde Scandal sections",owners:1,state:"Telangana",rto:"TS-09",insurance:"Comprehensive, valid till May 2027",service:"Lamborghini Hyderabad, 2 services",warranty:"Extended warranty till May 2027",
+ bootL:100,wheels:'20" Aesir forged',tyres:"Pirelli P Zero, 245/30 R20 front, 305/30 R20 rear",brakes:"Carbon-ceramic, black calipers",lights:"Full-LED headlights with Y daytime signature",audio:"Lamborghini Sound System",seatsDesc:"Sports seats with Q-citura stitching",infotainment:'8.4" HMI touchscreen, Apple CarPlay',exhaust:"Sports exhaust, high-mounted twin tailpipes",tailgate:"Glass engine cover over the V10",
+ hs:{bonnet:[25,49],lights:[39,57],wheel:[66,76],door:[74,50],cabin:[55,30],rear:[93,44]},
+ features:["Front lift system","Glass engine cover","LDVI dynamics","Sports exhaust","Carbon interior pack","Telemetry"],
+ desc:["An Arancio Xanto Huracán EVO AWD with only 4,200 km from new. It has the front lift system, the transparent engine cover and the carbon-fibre interior pack.","The naturally aspirated 5.2-litre V10 revs to 8,500 rpm. LDVI vehicle dynamics anticipates your inputs and splits torque between all four wheels.","Luggage goes in the 100-litre front boot. The car has never been tracked and has worn PPF since delivery."]},
+{id:"urus-22",key:"urus",make:"Lamborghini",model:"Urus",variant:"4.0 V8 Twin-Turbo",year:2022,regYear:2022,price:36500000,km:11800,fuel:"Petrol",trans:"8-speed automatic",drive:"AWD",body:"suv",doors:4,seats:5,
+ engine:{name:"V8",cc:3996,layout:"Front, longitudinal",induction:"Twin-turbo",bhp:641,nm:850,zero:3.6,top:305},
+ paint:"Giallo Auge",interior:"Nero Ade leather, Giallo stitching",owners:1,state:"Maharashtra",rto:"MH-02",insurance:"Comprehensive, valid till Aug 2027",service:"Lamborghini Mumbai, 3 services on record",warranty:"Extended warranty till Mar 2027",
+ bootL:616,wheels:'23" Taigete, gloss black',tyres:"Pirelli P Zero, 285/35 R23 front, 325/30 R23 rear",brakes:"Carbon-ceramic (CCB), 440 mm front discs",lights:"Full-LED Y-signature headlights with adaptive high beam",audio:"Bang & Olufsen 3D, 1,700 W, 21 speakers",seatsDesc:"Sport seats, heated and ventilated, with massage",infotainment:"Dual-screen LMS, Apple CarPlay",exhaust:"Akrapovič titanium sports exhaust",tailgate:"Power tailgate, hands-free",
+ hs:{bonnet:[74,47],lights:[67,54],wheel:[52,77],door:[30,47],cabin:[42,34],rear:[7,44]},
+ features:["Akrapovič exhaust","Panoramic roof","Bang & Olufsen 3D","Rear-wheel steering","Night vision","Head-up display"],
+ desc:["A single-owner Urus in Giallo Auge, kept in Mumbai and serviced only at the Lamborghini dealership. It has the Akrapovič titanium exhaust, carbon-ceramic brakes and 23-inch Taigete wheels.","The cabin is Nero Ade leather with yellow stitching, and the seats are heated, ventilated and massaging. The paint is original on every panel (gauge report available) and the PPF from delivery is still on.","All six drive modes are calibrated. It comes with both keys, the original books and an extended warranty to March 2027."]},
+{id:"roma-21",key:"roma",make:"Ferrari",model:"Roma",variant:"3.9 V8 Coupé",year:2021,regYear:2021,price:31500000,km:6200,fuel:"Petrol",trans:"8-speed F1 dual-clutch",drive:"RWD",body:"coupe",doors:2,seats:4,
+ engine:{name:"V8",cc:3855,layout:"Front-mid, longitudinal",induction:"Twin-turbo",bhp:612,nm:760,zero:3.4,top:320},
+ paint:"Argento Nürburgring",interior:"Cuoio leather with Nero dashboard",owners:1,state:"Delhi",rto:"DL-3C",insurance:"Comprehensive, valid till Jan 2027",service:"Ferrari Delhi, Genuine Maintenance programme",warranty:"Ferrari Power warranty till Dec 2026",
+ bootL:272,wheels:'20" forged, diamond finish',tyres:"Pirelli P Zero, 245/35 R20 front, 285/35 R20 rear",brakes:"Carbon-ceramic",lights:"Full-LED slim headlights with adaptive beam",audio:"JBL Professional premium audio",seatsDesc:"Electric sports seats in Cuoio",infotainment:'16" digital cluster, 8.4" central screen, passenger display',exhaust:"Quad-tip sports exhaust with bypass valves",tailgate:"Boot lid",
+ hs:{bonnet:[26,46],lights:[48,61],wheel:[61,76],door:[80,52],cabin:[62,28],rear:[93,40]},
+ features:["Passenger display","Carbon-fibre driving zone","Adaptive front lights","Front lift system","Ventilated seats","Apple CarPlay"],
+ desc:["A Roma in Argento Nürburgring over Cuoio leather, with 6,200 km from a single Delhi owner. It's covered by Ferrari Genuine Maintenance, and every service has been done at the official dealer.","Options include the front lift system (useful over Indian speed breakers), the passenger display, a carbon-fibre driving zone and JBL audio. The car has never been tracked.","The 3.9-litre twin-turbo V8 sends 612 bhp through an 8-speed dual-clutch gearbox. With a 2+2 cabin and a 272-litre boot, it's the easiest Ferrari to live with."]},
+{id:"911-23",key:"p911",make:"Porsche",model:"911 Carrera S",variant:"992 Coupé PDK",year:2023,regYear:2023,price:18900000,km:4900,fuel:"Petrol",trans:"8-speed PDK",drive:"RWD",body:"coupe",engineAt:"rear",doors:2,seats:4,
+ engine:{name:"Flat-six",cc:2981,layout:"Rear-mounted boxer",induction:"Twin-turbo",bhp:443,nm:530,zero:3.5,top:308},
+ paint:"Carrara White Metallic",interior:"Bordeaux Red leather",owners:1,state:"Karnataka",rto:"KA-01",insurance:"Comprehensive, valid till Apr 2027",service:"Porsche Centre Bengaluru, 1 service",warranty:"Porsche Approved warranty till Apr 2027",
+ bootL:132,wheels:'20"/21" Carrera Exclusive Design',tyres:"Michelin Pilot Sport 4S, 245/35 R20 front, 305/30 R21 rear",brakes:"Red calipers, 350 mm front discs",lights:"LED Matrix headlights with PDLS Plus",audio:"Bose Surround Sound, 570 W",seatsDesc:"Sports seats Plus, 14-way electric with memory",infotainment:'PCM 10.9" with Porsche Connect',exhaust:"Sports exhaust with oval tailpipes",tailgate:"Engine cover with retractable spoiler",
+ hs:{bonnet:[70,56],lights:[57,52],wheel:[45,79],door:[28,50],cabin:[33,25],rear:[7,47]},
+ features:["Sport Chrono package","Sports exhaust","Front axle lift","Bose surround","LED Matrix lights","Rear-axle steering"],
+ desc:["A nearly new 992 Carrera S in Carrara White with a Bordeaux Red interior. It has done 4,900 km, all logged by Porsche Centre Bengaluru, and still carries the Approved warranty.","It has the Sport Chrono package, sports exhaust, rear-axle steering and front axle lift, which makes it a 911 you can use every day in an Indian city.","The 3.0-litre twin-turbo flat-six sits behind the rear axle. Luggage goes in the 132-litre front boot and on the folding rear seats."]},
+{id:"g63-22",key:"g63",make:"Mercedes-AMG",model:"G 63",variant:"4MATIC",year:2022,regYear:2022,price:24500000,km:14300,fuel:"Petrol",trans:"9-speed AMG Speedshift",drive:"4MATIC AWD",body:"suv",doors:4,seats:5,
+ engine:{name:"V8",cc:3982,layout:"Front, longitudinal, hot-V",induction:"Biturbo",bhp:577,nm:850,zero:4.5,top:220},
+ paint:"Selenite Grey Metallic",interior:"Black Nappa with red stitching",owners:1,state:"Haryana",rto:"HR-26",insurance:"Comprehensive, valid till Jun 2027",service:"Mercedes-Benz Gurugram, 2 services",warranty:"Star Assure warranty till Jun 2026",
+ bootL:640,wheels:'22" AMG forged cross-spoke, matte black',tyres:"Pirelli Scorpion Zero, 295/40 R22",brakes:"AMG high-performance, red calipers",lights:"MULTIBEAM LED with round signature",audio:"Burmester surround, 16 speakers",seatsDesc:"AMG Active Ride Control seats with massage",infotainment:'Dual 12.3" widescreen cockpit',exhaust:"AMG Performance exhaust, side-exit pipes",tailgate:"Side-hinged rear door with spare wheel",
+ hs:{bonnet:[68,33],lights:[69,51],wheel:[47,86],door:[27,50],cabin:[40,22],rear:[5,42]},
+ features:["Three locking differentials","Burmester surround","Night package","AMG Ride Control","360° camera","Massage seats"],
+ desc:["A G 63 in Selenite Grey with a black Nappa cabin. It's a single-owner Gurugram car with every service done at the authorised dealer, and it has worn full-body PPF since delivery.","It has the AMG Night package, 22-inch forged wheels and the side-exit AMG Performance exhaust. Three locking differentials and a low-range transfer case make it as capable off-road as on.","As on every G-Class, the rear door is hinged at the side and carries the spare wheel. Behind it are 640 litres of luggage space with the rear seats up."]},
+{id:"rr-21",key:"rr",make:"Land Rover",model:"Range Rover",variant:"Autobiography LWB 4.4 SDV8",year:2021,regYear:2021,price:23800000,km:22500,fuel:"Diesel",trans:"8-speed automatic",drive:"AWD",body:"suv",doors:4,seats:4,
+ engine:{name:"V8 diesel",cc:4367,layout:"Front, longitudinal",induction:"Twin-turbo",bhp:335,nm:740,zero:6.9,top:218},
+ paint:"Loire Blue",interior:"Ivory semi-aniline leather",owners:1,state:"Maharashtra",rto:"MH-01",insurance:"Comprehensive, valid till Oct 2026",service:"JLR Mumbai, 4 services, all on record",warranty:"Approved warranty till Oct 2026",
+ bootL:909,wheels:'21" 9-spoke, diamond turned',tyres:"Pirelli Scorpion Verde, 275/45 R21",brakes:"Twin-piston front calipers",lights:"Pixel-laser LED headlights",audio:"Meridian Signature, 1,700 W, 29 speakers",seatsDesc:"Executive Class rear seats with calf rests and tables",infotainment:"Touch Pro Duo with rear entertainment",exhaust:"Concealed twin exhaust",tailgate:"Split tailgate, power-operated",
+ hs:{bonnet:[28,40],lights:[35,51],wheel:[51,73],door:[64,50],cabin:[63,28],rear:[87,40]},
+ features:["Executive Class rear seats","Meridian Signature audio","Rear entertainment","Four-zone climate","Soft-close doors","Pixel-laser lights"],
+ desc:["A long-wheelbase Autobiography with four Executive Class seats, the layout chauffeur-driven owners want. The rear seats recline to 40° and have calf rests, hot-stone massage and deployable tables.","The 4.4-litre SDV8 diesel makes 740 Nm from low revs, so it's quiet and unhurried on the Mumbai–Pune Expressway. It has four services on record at JLR Mumbai and a clean claim history.","Loire Blue over Ivory semi-aniline leather is a timeless combination. The split power tailgate opens onto 909 litres of luggage space."]},
+{id:"cull-20",key:"cull",make:"Rolls-Royce",model:"Cullinan",variant:"6.75 V12",year:2020,regYear:2020,price:54000000,km:18000,fuel:"Petrol",trans:"8-speed automatic",drive:"AWD",body:"suv",coach:true,doors:4,seats:5,
+ engine:{name:"V12",cc:6749,layout:"Front, longitudinal",induction:"Twin-turbo",bhp:563,nm:850,zero:5.2,top:250},
+ paint:"Gunmetal",interior:"Tan leather with Black accents",owners:2,state:"Delhi",rto:"DL-1C",insurance:"Comprehensive, valid till Feb 2027",service:"Rolls-Royce Delhi, full history",warranty:"Provenance warranty till Feb 2027",
+ bootL:560,wheels:'22" polished, self-righting centres',tyres:"Continental CrossContact, 285/40 R22",brakes:"Silver calipers",lights:"Laser headlights, 600 m beam",audio:"Bespoke audio, 1,400 W, 18 speakers",seatsDesc:"Lounge seats in the rear, with massage",infotainment:"Rotary controller, rear theatre",exhaust:"Hidden twin exhaust",tailgate:"Two-piece clamshell with Viewing Suite seats",
+ hs:{bonnet:[37,52],lights:[40,62],wheel:[56,79],door:[66,57],cabin:[71,44],rear:[85,51]},
+ features:["Starlight headliner","Viewing Suite","Coach (rear-hinged) doors","Bespoke audio","Rear theatre","Picnic tables"],
+ desc:["A Cullinan with the options buyers come back for: a Starlight headliner with 1,340 fibre-optic stars, the Viewing Suite (two leather seats that deploy from the boot) and the rear theatre package.","Gunmetal over Tan leather, with lambswool floor mats. It's a second-owner car with continuous Rolls-Royce Delhi service history and Provenance warranty to February 2027.","The 6.75-litre twin-turbo V12 makes 850 Nm from 1,600 rpm, and the self-levelling air suspension gives the Rolls-Royce ride on any road. The rear doors are hinged at the back, coach-style."]},
+{id:"cgt-22",key:"cgt",make:"Bentley",model:"Continental GT",variant:"V8 Coupé",year:2022,regYear:2022,price:29500000,km:9100,fuel:"Petrol",trans:"8-speed dual-clutch",drive:"AWD",body:"coupe",doors:2,seats:4,
+ engine:{name:"V8",cc:3996,layout:"Front, longitudinal",induction:"Twin-turbo",bhp:542,nm:770,zero:4.0,top:318},
+ paint:"Onyx",interior:"Linen hide, Beluga accents",owners:1,state:"Karnataka",rto:"KA-03",insurance:"Comprehensive, valid till Nov 2026",service:"Bentley Bengaluru, 2 services",warranty:"Certified pre-owned warranty till Nov 2026",
+ bootL:358,wheels:'21" 10-spoke, polished',tyres:"Pirelli P Zero, 275/40 R21 front, 315/35 R21 rear",brakes:"Iron discs, black calipers",lights:"LED Matrix with crystal-cut lenses",audio:"Naim for Bentley, 2,200 W, 18 speakers",seatsDesc:"20-way comfort seats with diamond quilting",infotainment:"Bentley Rotating Display",exhaust:"Quad tailpipes",tailgate:"Power boot lid",
+ hs:{bonnet:[62,45],lights:[54,55],wheel:[37,73],door:[22,56],cabin:[36,34],rear:[11,52]},
+ features:["Rotating Display","Naim audio","Mulliner Driving Spec","Diamond-quilted seats","Touring Spec","Mood lighting"],
+ desc:["Onyx black over Linen hide, with the Mulliner Driving Specification: diamond-in-diamond quilting and knurled controls.","The Bentley Rotating Display turns the dashboard between a touchscreen, three analogue dials and a plain veneer panel. The Naim audio is an option few cars in India have.","The 4.0-litre twin-turbo V8 is lighter over the nose than the W12, which makes the Continental feel more agile. It has been owned by one Bengaluru family."]},
+{id:"m4-23",key:"m4",make:"BMW",model:"M4 Competition",variant:"M xDrive Coupé",year:2023,regYear:2023,price:13800000,km:7600,fuel:"Petrol",trans:"8-speed M Steptronic",drive:"M xDrive AWD",body:"coupe",doors:2,seats:4,
+ engine:{name:"Inline-six",cc:2993,layout:"Front, inline-six (S58)",induction:"M TwinPower Turbo",bhp:503,nm:650,zero:3.5,top:250},
+ paint:"São Paulo Yellow",interior:"Kyalami Orange / Black Merino",owners:1,state:"Gujarat",rto:"GJ-01",insurance:"Comprehensive, valid till Mar 2027",service:"BMW Ahmedabad, 1 service",warranty:"BMW warranty till Mar 2026 + BSI",
+ bootL:440,wheels:'19"/20" M forged, jet black',tyres:"Michelin Pilot Sport 4S, 275/35 R19 front, 285/30 R20 rear",brakes:"M Compound, black calipers",lights:"BMW Laserlight with M Lights Shadow Line",audio:"Harman Kardon surround, 464 W",seatsDesc:"M Carbon bucket seats",infotainment:"BMW Curved Display, iDrive 8",exhaust:"M Sport exhaust, quad tailpipes",tailgate:"Power boot lid",
+ hs:{bonnet:[70,40],lights:[60,52],wheel:[52,77],door:[28,48],cabin:[36,22],rear:[6,46]},
+ features:["M Carbon bucket seats","Laserlight","Carbon roof","Harman Kardon","M Drive Professional","Head-up display"],
+ desc:["A São Paulo Yellow M4 Competition xDrive with the M Carbon bucket seats in Kyalami Orange, from a single owner in Ahmedabad.","The 3.0-litre S58 inline-six makes 503 bhp, and M xDrive can switch to rear-wheel drive. It has M Drive Professional, the carbon roof and BMW Laserlight.","It has done 7,600 km and has BMW warranty plus BSI service cover. It was ceramic-coated at delivery."]},
+{id:"etron-22",key:"etron",make:"Audi",model:"RS e-tron GT",variant:"quattro",year:2022,regYear:2022,price:15500000,km:8400,fuel:"Electric",trans:"2-speed automatic",drive:"quattro AWD",body:"sedan",doors:4,seats:4,
+ engine:{name:"Dual motor",cc:0,layout:"Front and rear electric motors",induction:"93.4 kWh battery, 800 V",bhp:590,nm:830,zero:3.3,top:250,range:"481 km WLTP"},
+ paint:"Kemora Grey",interior:"Black Dinamica with red stitching",owners:1,state:"Tamil Nadu",rto:"TN-07",insurance:"Comprehensive, valid till Dec 2026",service:"Audi Chennai, 2 services",warranty:"Battery 8 yr / 1,60,000 km",
+ bootL:405,frunkL:81,wheels:'21" RS 5-twin-spoke, matte titanium',tyres:"Pirelli P Zero, 265/35 R21 front, 305/30 R21 rear",brakes:"Carbon-ceramic, red calipers",lights:"Matrix LED with Audi laser light",audio:"Bang & Olufsen 3D, 710 W",seatsDesc:"RS sports seats with honeycomb stitching",infotainment:'Virtual Cockpit Plus, 10.1" MMI',exhaust:"None (electric); e-tron sport sound",tailgate:"Power boot lid",
+ hs:{bonnet:[20,42],lights:[35,57],wheel:[56,73],door:[66,40],cabin:[58,22],rear:[90,42]},
+ features:["Carbon-ceramic brakes","Laser light","22 kW AC charging","Bang & Olufsen 3D","Panoramic glass roof","Head-up display"],
+ desc:["Audi's 800-volt electric GT in Kemora Grey. The 93.4 kWh battery is under warranty to 2030 and tested at 97% state of health.","It has carbon-ceramic brakes, Matrix LED headlights with laser light and Bang & Olufsen 3D audio. It comes with the 22 kW AC wallbox, which we can install at your home.","Range is up to 481 km (WLTP), and it charges from 5 to 80% in about 22 minutes on a 270 kW charger. There are 405 litres of boot space plus an 81-litre front boot."]},
+{id:"cay-24",key:"cay",make:"Porsche",model:"Cayenne Coupé",variant:"3.0 V6",year:2024,regYear:2024,price:14200000,km:9800,fuel:"Petrol",trans:"8-speed Tiptronic S",drive:"AWD",body:"suv",doors:4,seats:4,
+ engine:{name:"V6",cc:2995,layout:"Front, longitudinal",induction:"Single turbo",bhp:348,nm:500,zero:6.0,top:248},
+ paint:"Quartzite Grey Metallic",interior:"Mojave Beige leather",owners:1,state:"Punjab",rto:"PB-10",insurance:"Comprehensive, valid till Sep 2027",service:"Porsche Centre Chandigarh, 1 service",warranty:"Porsche warranty till Sep 2026",
+ bootL:625,wheels:'21" RS Spyder Design',tyres:"Pirelli P Zero, 285/40 R21 front, 315/35 R21 rear",brakes:"Porsche Surface Coated Brakes",lights:"HD Matrix LED headlights",audio:"Bose Surround Sound, 710 W",seatsDesc:"Sport seats front, two individual rear seats",infotainment:'12.6" curved display, passenger screen',exhaust:"Sports exhaust, quad tailpipes",tailgate:"Power tailgate with adaptive rear spoiler",
+ hs:{bonnet:[32,42],lights:[44,52],wheel:[60,76],door:[75,42],cabin:[62,22],rear:[90,46]},
+ features:["Passenger display","Adaptive rear spoiler","Air suspension","Bose surround","HD Matrix lights","Soft-close doors"],
+ desc:["A facelifted Cayenne Coupé in Quartzite Grey with a Mojave Beige interior and the four-seat layout. It's a single-owner car from Ludhiana with one service at Porsche Centre Chandigarh.","It has 21-inch RS Spyder wheels, the sports exhaust, adaptive air suspension and the new passenger display. The adaptive spoiler deploys at 90 km/h.","At 9,800 km it's the most attainable car in the collection, and it's still under Porsche warranty until September 2026."]},
+{id:"mays-22",key:"mays",make:"Mercedes-Maybach",model:"S 580",variant:"4MATIC",year:2022,regYear:2022,price:23500000,km:12000,fuel:"Petrol Hybrid",trans:"9G-Tronic",drive:"4MATIC AWD",body:"sedan",doors:4,seats:4,
+ engine:{name:"V8",cc:3982,layout:"Front, longitudinal, with EQ Boost",induction:"Biturbo + 48 V mild hybrid",bhp:496,nm:700,zero:4.8,top:250},
+ paint:"Obsidian Black",interior:"Macchiato Beige / Magma Grey Nappa",owners:1,state:"Maharashtra",rto:"MH-12",insurance:"Comprehensive, valid till Jul 2027",service:"Mercedes-Benz Pune, 2 services",warranty:"Star Assure warranty till Jul 2026",
+ bootL:350,wheels:'20" Maybach forged multi-spoke',tyres:"Michelin Pilot Sport, 255/40 R20",brakes:"Composite, silver calipers",lights:"DIGITAL LIGHT, 1.3 million pixels per lamp",audio:"Burmester 4D, 1,750 W, 31 speakers",seatsDesc:"Executive rear seats, 43.5° recline, calf massage",infotainment:'MBUX 12.8" OLED with rear tablets',exhaust:"Concealed twin exhaust",tailgate:"Power boot lid, soft close",
+ hs:{bonnet:[55,46],lights:[48,55],wheel:[35,78],door:[20,55],cabin:[27,38],rear:[5,58]},
+ features:["Executive rear seats","Burmester 4D","Rear MBUX tablets","Champagne fridge","Power rear doors","Rear-axle steering"],
+ desc:["A Maybach S 580 in Obsidian Black with a Macchiato Beige cabin, chauffeur-driven from new by one Pune owner. The rear doors open and close electrically from the seat.","The Executive rear seats recline to 43.5° and have calf massage, heated neck pillows and a champagne fridge. Burmester 4D audio puts transducers into the seats.","The 4.0-litre biturbo V8 with 48-volt EQ Boost is barely audible from the back. DIGITAL LIGHT headlamps and rear-axle steering make a 5.47 m car easy to place."]}
+];
+</script>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const img = (key, role) => `media/cars/${key}-${role}.webp`;
+let CREDITS = {};
+const HAS = { // which extra photos exist per car
+  hur:["interior","engine"], urus:["engine"], roma:["interior","engine"], p911:["rear","interior"], g63:["rear"], rr:["interior"],
+  cull:["side","rear","interior"], cgt:["engine"], m4:["interior","engine"], etron:["alt","interior"], cay:["rear","interior"], mays:["interior"]
+};
+const has = (c, role) => role === "ext" || (HAS[c.key] || []).includes(role);
+
+/* ---------- format ---------- */
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const fmtPrice = p => p >= 1e7 ? "₹" + (p / 1e7).toFixed(2).replace(/\.?0+$/, "") + " Cr" : "₹" + (p / 1e5).toFixed(1).replace(/\.0$/, "") + " L";
+const fmtKm = k => k.toLocaleString("en-IN") + " km";
+const emiOf = (price, downPct = 25, months = 60, rate = 9.5) => { const P = price * (1 - downPct / 100), r = rate / 1200; return P * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1); };
+const fmtEmi = v => v >= 1e5 ? "₹" + (v / 1e5).toFixed(2) + " L/mo" : inr(v) + "/mo";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ownerTxt = n => n === 1 ? "1st owner" : n === 2 ? "2nd owner" : n + " owners";
+const bodyName = b => ({ suv: "SUV", coupe: "Coupé", sedan: "Sedan" }[b]);
+const credit = file => { const c = CREDITS[file]; return c ? `Photo: ${c.artist || "Wikimedia Commons"} · ${c.license}` : ""; };
+
+/* ---------- saved cars (kept in this browser only) ---------- */
+const saved = new Set((() => { try { return JSON.parse(localStorage.getItem("g34-saved") || "[]"); } catch { return []; } })().filter(id => CARS.some(c => c.id === id)));
+const HEART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.5 6.6 4.5c2.1 0 3.4 1.2 4.1 2.4l1.3 1.8 1.3-1.8c.7-1.2 2-2.4 4.1-2.4 3.6 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z"/></svg>';
+const heartBtn = id => { const c = CARS.find(x => x.id === id); return `<button class="heart" type="button" data-save="${id}" aria-pressed="${saved.has(id)}" aria-label="${saved.has(id) ? "Remove" : "Save"} ${esc(c.make + " " + c.model)} ${saved.has(id) ? "from" : "to"} your shortlist">${HEART}</button>`; };
+
+/* ---------- intro: curtain, wordmark, film ---------- */
+const curtain = $("#curtain"), video = $("#hero-video"), poster = $("#hero-poster");
+document.querySelectorAll(".wordmark span").forEach((s, i) => s.style.animationDelay = (0.35 + i * 0.06) + "s");
+let lifted = false;
+const lift = () => { if (lifted) return; lifted = true; curtain.classList.add("gone"); setTimeout(() => { curtain.hidden = true; }, 1100); };
+const startFilm = () => {
+  if (reduceMotion) { lift(); return; }
+  const p = video.play();
+  if (p && p.then) p.then(() => { poster.hidden = true; lift(); }).catch(() => lift());
+  else lift();
+};
+if (video.readyState >= 3) startFilm(); else video.addEventListener("canplay", startFilm, { once: true });
+setTimeout(lift, 2200); // never hold the page behind the curtain
+// The film fades out at 12.2 s; stop on the last full frame (the Huracán in the garage) instead of black.
+video.addEventListener("timeupdate", () => { if (video.currentTime >= 12.1 && !video.paused) { video.pause(); setCtrl(false); } });
+const ctrl = $("#vid-ctrl");
+const setCtrl = playing => { ctrl.setAttribute("aria-label", playing ? "Pause the intro film" : "Play the intro film"); ctrl.title = playing ? "Pause film" : "Play film"; ctrl.innerHTML = playing ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>'; };
+if (reduceMotion) setCtrl(false);
+ctrl.addEventListener("click", () => { if (video.paused) { if (video.ended || video.currentTime > video.duration - .2) video.currentTime = 0; poster.hidden = true; video.play().catch(() => {}); setCtrl(true); } else { video.pause(); setCtrl(false); } });
+
+const nav = $("#nav");
+const fab = $(".fab");
+const onScroll = () => { nav.classList.toggle("solid", scrollY > innerHeight * 0.75 - 80); fab.classList.toggle("away", scrollY < innerHeight * 0.75); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+/* ---------- credits ---------- */
+fetch("media/cars/credits.json").then(r => r.json()).then(c => {
+  CREDITS = c;
+  $("#credit-list").innerHTML = Object.entries(c).map(([f, v]) => `<li>${esc(f.replace(".webp", ""))}: ${esc(v.artist || "Unknown")}, ${esc(v.license)} · <a href="${esc(v.page)}" target="_blank" rel="noopener">source</a></li>`).join("");
+  $("#spot-cap").textContent = credit("hur-ext.webp");
+  document.querySelectorAll("[data-credit]").forEach(el => el.textContent = credit(el.dataset.credit));
+  if (current) $("#ex-credit").textContent = credit(`${current.key}-ext.webp`);
+}).catch(() => {});
+
+/* ---------- listing ---------- */
+const state = { brand: "", body: "", fuel: "", price: "", st: "", sort: "new" };
+const brands = [...new Set(CARS.map(c => c.make))];
+// logo file + display height, tuned so wordmarks and badges read at a similar visual weight
+const LOGOS = { "Lamborghini": ["lamborghini", 44], "Ferrari": ["ferrari", 44], "Porsche": ["porsche", 44], "Mercedes-AMG": ["mercedes", 40], "Land Rover": ["landrover", 48], "Rolls-Royce": ["rollsroyce", 44], "Bentley": ["bentley", 52], "BMW": ["bmw", 40], "Audi": ["audi", 52] };
+const logoSet = hidden => `<div class="logo-set"${hidden ? ' aria-hidden="true"' : ""}>` + brands.map(b => { const [f, h] = LOGOS[b] || []; return `<button class="logo-btn" type="button" data-brand="${esc(b)}" aria-pressed="false" title="Show ${esc(b)} cars"${hidden ? ' tabindex="-1"' : ""}>${f ? `<img src="media/logos/${f}.svg" alt="${hidden ? "" : esc(b)}" style="--h:${h}px">` : `<span class="logo-word">${esc(b.replace("Mercedes-", ""))}</span>`}</button>`; }).join("") + `</div>`;
+$("#brands").innerHTML = logoSet(false) + logoSet(true);
+$("#f-state").innerHTML += [...new Set(CARS.map(c => c.state))].sort().map(s => `<option>${esc(s)}</option>`).join("");
+$("#l-car").innerHTML += CARS.map(c => `<option value="${c.id}">${c.year} ${esc(c.make)} ${esc(c.model)} · ${fmtPrice(c.price)}</option>`).join("");
+$("#s-year").innerHTML = `<option value="">Choose year</option>` + Array.from({ length: 12 }, (_, i) => `<option>${2025 - i}</option>`).join("");
+
+function filtered() {
+  let r = CARS.filter(c => (!state.brand || c.make === state.brand) && (!state.body || c.body === state.body) && (!state.fuel || c.fuel === state.fuel) && (!state.st || c.state === state.st));
+  if (state.price) { const [a, b] = state.price.split("-").map(Number); r = r.filter(c => c.price >= a && c.price < b); }
+  const s = { pa: (a, b) => a.price - b.price, pd: (a, b) => b.price - a.price, km: (a, b) => a.km - b.km, yr: (a, b) => b.year - a.year }[state.sort];
+  return s ? [...r].sort(s) : r;
+}
+function render() {
+  const r = filtered();
+  $("#grid").innerHTML = r.map(c => `<div class="card-wrap">${heartBtn(c.id)}<button class="card" type="button" data-id="${c.id}">
+    <div class="ph"><img src="${img(c.key, "ext")}" alt="${c.year} ${esc(c.make)} ${esc(c.model)}" loading="lazy"><span class="tag">${esc(c.rto)} · ${ownerTxt(c.owners)}</span><span class="explore">Explore →</span></div>
+    <div><div class="row"><h3>${esc(c.make)} ${esc(c.model)}</h3><span class="price num">${fmtPrice(c.price)}</span></div>
+    <div class="yr">${c.year} · ${esc(c.variant)} · ${esc(c.paint)}</div></div>
+    <div class="specline num"><span>${fmtKm(c.km)}</span><span>${esc(c.fuel)}</span><span>Automatic</span><span>${esc(c.state)}</span></div></button></div>`).join("");
+  $("#empty").hidden = r.length > 0;
+  $("#count").textContent = `${r.length} of ${CARS.length} cars`;
+  document.querySelectorAll("#brands .logo-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.brand === state.brand)));
+  document.querySelectorAll("#seg-body button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.body === state.body)));
+}
+render();
+$("#brands").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.brand = state.brand === b.dataset.brand ? "" : b.dataset.brand; render(); $("#collection").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); });
+$("#seg-body").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.body = b.dataset.body; render(); });
+for (const [id, key] of [["f-fuel", "fuel"], ["f-price", "price"], ["f-state", "st"], ["f-sort", "sort"]]) $("#" + id).addEventListener("change", e => { state[key] = e.target.value; render(); });
+$("#clear").addEventListener("click", () => { Object.assign(state, { brand: "", body: "", fuel: "", price: "", st: "", sort: "new" }); ["f-fuel", "f-price", "f-state"].forEach(i => $("#" + i).value = ""); $("#f-sort").value = "new"; render(); });
+$("#grid").addEventListener("click", e => { if (e.target.closest(".heart")) return; const c = e.target.closest(".card"); if (c) openCar(c.dataset.id); });
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openCar(b.dataset.open)));
+document.querySelectorAll("[data-car]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); prefillLead(a.dataset.car, "Enquire"); }));
+
+/* ---------- modal ---------- */
+const modal = $("#modal");
+let current = null, lastFocus = null, activeHs = null;
+function openCar(id) {
+  const c = CARS.find(x => x.id === id); if (!c) return;
+  current = c; lastFocus = document.activeElement;
+  $("#m-title").textContent = `${c.year} ${c.make} ${c.model}`;
+  $("#m-sub").textContent = `${c.variant} · ${c.paint}`;
+  $("#m-aside").innerHTML = asideHTML(c);
+  $("#specs").innerHTML = specsHTML(c);
+  buildExplorer(c); buildGallery(c);
+  modal.hidden = false; document.body.style.overflow = "hidden";
+  try { history.replaceState(null, "", "#" + c.id); } catch {}
+  selectTab("explore");
+  $("#m-close").focus();
+}
+function closeCar() {
+  if (modal.hidden) return;
+  modal.hidden = true; document.body.style.overflow = "";
+  try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$("#m-close").addEventListener("click", closeCar);
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => selectTab(t.id.slice(2))));
+function selectTab(name) { for (const n of ["explore", "gallery", "specs"]) { $("#t-" + n).setAttribute("aria-selected", String(n === name)); $("#tp-" + n).hidden = n !== name; } }
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { if (!$("#leads-modal").hidden) { $("#leads-modal").hidden = true; return; } if (activeHs) { resetExplorer(); return; } closeCar(); }
+  if (e.key === "Tab" && !modal.hidden) {
+    const f = [...modal.querySelectorAll("button,a,select,input")].filter(el => !el.closest("[hidden]") && el.offsetParent !== null);
+    if (!f.length) return; const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+function asideHTML(c) {
+  const kv = [["Km driven", fmtKm(c.km)], ["Fuel", c.fuel], ["Transmission", c.trans], ["Registration", `${c.rto} · ${c.state}`], ["Owners", ownerTxt(c.owners)], ["Interior", c.interior], ["Power", c.engine.bhp + " bhp"], ["0–100 km/h", c.engine.zero + " s"]];
+  return `<div><div class="label">On-road price</div><div class="price num" style="margin-top:10px">${fmtPrice(c.price)}</div><div class="emi num">EMI from ${fmtEmi(emiOf(c.price))} · 25% down, 60 months at 9.5%</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn solid" type="button" data-enquire="Enquire">Enquire about this car</button><button class="btn" type="button" data-enquire="Test drive">Book a test drive</button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:-8px"><button class="btn sm save-toggle" type="button" data-save="${c.id}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id) ? "Saved to shortlist" : "Save to shortlist"}</button><button class="btn sm" type="button" data-compare="${c.id}">Compare with others</button></div>
+  <div class="kv">${kv.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
+  <div class="desc"><div class="label" style="margin-bottom:12px">About this car</div>${c.desc.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+  <div><div class="label" style="margin-bottom:12px">Key features</div><div class="feat">${c.features.map(f => `<span>${esc(f)}</span>`).join("")}</div></div>`;
+}
+$("#m-aside").addEventListener("click", e => { const b = e.target.closest("[data-enquire]"); if (!b) return; const c = current; closeCar(); prefillLead(c.id, b.dataset.enquire); });
+
+function specsHTML(c) {
+  const e = c.engine;
+  const groups = [
+    ["Overview", [["Make", c.make], ["Model", c.model], ["Variant", c.variant], ["Manufacturing year", c.year], ["Registration year", c.regYear], ["Body type", bodyName(c.body)], ["Seating", c.seats + " seats"], ["Doors", c.doors]]],
+    ["Engine & performance", [["Engine", e.cc ? `${e.cc.toLocaleString("en-IN")} cc ${e.name}` : e.name], ["Layout", e.layout], ["Induction", e.induction], ["Power", e.bhp + " bhp"], ["Torque", e.nm + " Nm"], ["0–100 km/h", e.zero + " s"], ["Top speed", e.top + " km/h"], ...(e.range ? [["Range", e.range]] : []), ["Transmission", c.trans], ["Drivetrain", c.drive], ["Fuel", c.fuel]]],
+    ["Colour & interior", [["Exterior", c.paint], ["Interior", c.interior], ["Seats", c.seatsDesc], ["Infotainment", c.infotainment], ["Audio", c.audio]]],
+    ["Chassis", [["Wheels", c.wheels], ["Tyres", c.tyres], ["Brakes", c.brakes], ["Lights", c.lights], ["Exhaust", c.exhaust], ["Boot", c.bootL + " litres" + (c.frunkL ? ` + ${c.frunkL} L front boot` : "")]]],
+    ["Ownership & paperwork", [["Km driven", fmtKm(c.km)], ["Owners", ownerTxt(c.owners)], ["Registered in", c.state], ["RTO", c.rto], ["Insurance", c.insurance], ["Service history", c.service], ["Warranty", c.warranty]]]
+  ];
+  return groups.map(([h, rows]) => `<div class="spec-group"><h3>${h}</h3><table class="spec-table"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>`).join("");
+}
+
+/* ---------- gallery ---------- */
+function buildGallery(c) {
+  const roles = ["ext", ...(HAS[c.key] || [])];
+  const names = { ext: "Front three-quarter", rear: "Rear three-quarter", side: "Profile", alt: "Front, second angle", interior: "Cabin", engine: c.engineAt === "rear" ? "Engine bay" : "Under the bonnet" };
+  const show = i => { const r = roles[i]; $("#g-main").src = img(c.key, r); $("#g-main").alt = `${c.make} ${c.model}, ${names[r].toLowerCase()}`; $("#g-cap").textContent = credit(`${c.key}-${r}.webp`); [...$("#g-thumbs").children].forEach((b, j) => b.setAttribute("aria-current", String(i === j))); };
+  $("#g-thumbs").innerHTML = roles.map(r => `<button type="button" aria-label="${names[r]}"><img src="${img(c.key, r)}" alt="" loading="lazy"></button>`).join("");
+  [...$("#g-thumbs").children].forEach((b, i) => b.addEventListener("click", () => show(i)));
+  show(0);
+}
+
+/* ---------- explorer ---------- */
+const explorer = $("#explorer"), stage = $("#stage"), detail = $("#detail");
+const HS = [
+  ["bonnet", c => c.engineAt === "rear" ? "Front boot" : c.engine.cc ? "Bonnet & engine" : "Front motor & frunk"],
+  ["lights", () => "Headlights"],
+  ["wheel", () => "Wheels & brakes"],
+  ["door", c => c.coach ? "Doors" : "Driver's door"],
+  ["cabin", () => "Cabin"],
+  ["rear", c => c.engineAt === "rear" ? "Engine" : "Boot"]
+];
+function buildExplorer(c) {
+  activeHs = null; detail.hidden = true; explorer.classList.remove("zoomed"); stage.style.transform = ""; $("#ex-reset").hidden = true; $("#ex-hint").hidden = false;
+  $("#ex-img").src = img(c.key, "ext"); $("#ex-img").alt = `${c.year} ${c.make} ${c.model} in ${c.paint}`;
+  $("#ex-credit").textContent = credit(`${c.key}-ext.webp`);
+  explorer.querySelectorAll(".hs").forEach(n => n.remove());
+  HS.forEach(([id, label]) => {
+    const [x, y] = c.hs[id];
+    const b = document.createElement("button"); b.type = "button"; b.className = "hs" + (x > 70 ? " flip" : ""); b.dataset.id = id;
+    b.style.left = x + "%"; b.style.top = y + "%";
+    const name = label(c); b.setAttribute("aria-label", name);
+    const l = document.createElement("span"); l.className = "lbl"; l.textContent = name; b.appendChild(l);
+    b.addEventListener("click", () => activeHs === id ? resetExplorer() : activate(id, name));
+    explorer.appendChild(b);
+  });
+}
+function resetExplorer() {
+  activeHs = null; detail.hidden = true; explorer.classList.remove("zoomed"); stage.style.transform = ""; $("#ex-reset").hidden = true; $("#ex-hint").hidden = false;
+  explorer.querySelectorAll(".hs").forEach(n => n.classList.remove("on"));
+}
+$("#ex-reset").addEventListener("click", resetExplorer);
+function activate(id, name) {
+  const c = current; activeHs = id;
+  const [x, y] = c.hs[id];
+  // zoom the photo towards the part
+  const z = { wheel: 2.3, lights: 2.6, bonnet: 1.7, door: 1.6, cabin: 1.6, rear: 1.8 }[id];
+  stage.style.transformOrigin = `${x}% ${y}%`; stage.style.transform = `scale(${z})`;
+  explorer.classList.add("zoomed"); $("#ex-reset").hidden = false; $("#ex-hint").hidden = true;
+  explorer.querySelectorAll(".hs").forEach(n => { n.classList.toggle("on", n.dataset.id === id); if (n.dataset.id === id) { n.style.left = x + "%"; n.style.top = y + "%"; } });
+  detail.innerHTML = detailHTML(c, id, name); detail.hidden = false;
+  detail.querySelector(".x").addEventListener("click", resetExplorer);
+  detail.scrollTop = 0;
+  if (matchMedia("(max-width:1000px)").matches) setTimeout(() => detail.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }), 80);
+}
+function detailPhoto(c, id) {
+  if ((id === "bonnet" && c.engineAt !== "rear") || (id === "rear" && c.engineAt === "rear")) return has(c, "engine") ? "engine" : null;
+  if (id === "cabin" || id === "door") return has(c, "interior") ? "interior" : null;
+  if (id === "rear") return has(c, "rear") ? "rear" : null;
+  return null;
+}
+function detailHTML(c, id, name) {
+  const e = c.engine; let sub = "", rows = [], note = "";
+  const isEngine = (id === "bonnet" && c.engineAt !== "rear") || (id === "rear" && c.engineAt === "rear");
+  if (isEngine && e.cc) { sub = `${(e.cc / 1000).toFixed(1)}-litre ${e.induction.toLowerCase()} ${e.name}`; rows = [["Displacement", e.cc.toLocaleString("en-IN") + " cc"], ["Layout", e.layout], ["Induction", e.induction], ["Power", e.bhp + " bhp"], ["Torque", e.nm + " Nm"], ["0–100 km/h", e.zero + " s"], ["Top speed", e.top + " km/h"], ["Gearbox", c.trans]]; note = "Engine bay inspected: no oil seepage, belts and hoses replaced where due, OBD scan clear."; }
+  else if (isEngine) { sub = "800-volt architecture with a motor on each axle."; rows = [["Motors", e.layout], ["Battery", e.induction], ["Power", e.bhp + " bhp"], ["Torque", e.nm + " Nm"], ["Range", e.range], ["Front boot", c.frunkL + " litres"], ["DC charging", "Up to 270 kW"]]; note = "Battery health checked at 97%."; }
+  else if (id === "bonnet") { sub = "With the engine behind the cabin, the nose holds your luggage."; rows = [["Capacity", c.bootL + " litres"], ["Fits", c.bootL >= 130 ? "Two cabin bags" : "One cabin bag and a soft bag"], ["Lining", "Carpeted, with tie-down hooks"]]; }
+  else if (id === "lights") { sub = c.lights; rows = [["Type", c.lights], ["Auto high beam", "Yes"], ["Daytime running", "LED signature"]]; }
+  else if (id === "wheel") { sub = c.wheels; rows = [["Wheels", c.wheels], ["Tyres", c.tyres], ["Brakes", c.brakes], ["Tread", "6.5 mm average, 2024 date code"]]; }
+  else if (id === "door") { sub = c.interior; rows = [["Upholstery", c.interior], ["Seats", c.seatsDesc], ["Doors", c.coach ? "Rear-hinged coach doors at the back" : c.doors + " doors"], ["Drive", "Right-hand drive, Indian spec"]]; if (c.features.some(f => /soft-close|power rear/i.test(f))) note = "Soft-close doors pull themselves shut."; }
+  else if (id === "cabin") { sub = c.interior; rows = [["Upholstery", c.interior], ["Seats", c.seatsDesc], ["Screens", c.infotainment], ["Audio", c.audio], ["Seating", c.seats + " seats"]]; }
+  else if (id === "rear") { sub = c.tailgate; rows = [["Capacity", c.bootL + " litres"], ["Fits", c.bootL > 600 ? "Four large suitcases and a golf bag" : c.bootL > 400 ? "Three large suitcases" : c.bootL > 300 ? "Two large suitcases" : "Two cabin bags and soft bags"], ["Opening", c.tailgate], ["Exhaust", c.exhaust]]; }
+  const ph = detailPhoto(c, id);
+  const photo = ph ? `<div class="dimg"><img src="${img(c.key, ph)}" alt="${esc(c.make + " " + c.model + " " + (ph === "engine" ? "engine" : ph === "interior" ? "interior" : "rear view"))}"><small>${esc(credit(`${c.key}-${ph}.webp`))}</small></div>` : "";
+  return `<button class="iconbtn x" type="button" aria-label="Close and zoom out"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${photo}
+  <div class="dbody"><span class="label">${esc(c.make)} ${esc(c.model)}</span><h3>${esc(name)}</h3><p class="sub">${esc(sub)}</p>
+  <dl>${rows.filter(r => r[1] != null).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${note ? `<p class="note">${esc(note)}</p>` : ""}</div>`;
+}
+
+/* ---------- deep link ---------- */
+const fromHash = () => { const id = location.hash.slice(1); if (CARS.some(c => c.id === id) && (modal.hidden || current?.id !== id)) openCar(id); };
+addEventListener("hashchange", fromHash); fromHash();
+
+/* ---------- shortlist drawer ---------- */
+const scrim = $("#scrim"), drawer = $("#saved-drawer"), cmpModal = $("#compare-modal");
+const X_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const persist = () => { try { localStorage.setItem("g34-saved", JSON.stringify([...saved])); } catch {} };
+function toggleSave(id) {
+  const c = CARS.find(x => x.id === id);
+  if (saved.has(id)) saved.delete(id); else saved.add(id);
+  persist(); syncSaved();
+  toast(saved.has(id) ? `${c.model} added to your shortlist` : `${c.model} removed from your shortlist`);
+}
+function syncSaved() {
+  const n = saved.size, b = $("#saved-count"); b.textContent = n; b.hidden = !n;
+  $("#open-saved").setAttribute("aria-label", n ? `Saved cars (${n})` : "Saved cars");
+  document.querySelectorAll("[data-save]").forEach(el => {
+    const on = saved.has(el.dataset.save), c = CARS.find(x => x.id === el.dataset.save);
+    el.setAttribute("aria-pressed", String(on));
+    if (el.classList.contains("save-toggle")) el.textContent = on ? "Saved to shortlist" : "Save to shortlist";
+    else if (el.classList.contains("heart")) el.setAttribute("aria-label", `${on ? "Remove" : "Save"} ${c.make} ${c.model} ${on ? "from" : "to"} your shortlist`);
+  });
+  if (!drawer.hidden) renderDrawer();
+}
+function renderDrawer() {
+  const list = [...saved].map(id => CARS.find(c => c.id === id));
+  $("#sd-list").innerHTML = list.length ? list.map(c => `<div class="sd-item"><img src="${img(c.key, "ext")}" alt=""><div><b>${esc(c.make)} ${esc(c.model)}</b><span class="num">${c.year} · ${fmtKm(c.km)} · ${fmtPrice(c.price)}</span><button type="button" class="linkbtn" data-open-car="${c.id}">View car</button></div><button class="iconbtn sm" type="button" data-save="${c.id}" aria-label="Remove ${esc(c.make + " " + c.model)} from your shortlist">${X_ICON}</button></div>`).join("")
+    : `<div class="sd-empty"><h3>Your shortlist is empty</h3><p>Tap the heart on any car to keep it here. Your shortlist is saved in this browser.</p><a class="btn solid" href="#collection" data-close-drawer>Browse the collection</a></div>`;
+  $("#sd-foot").hidden = !list.length;
+  $("#sd-compare").textContent = list.length >= 2 ? `Compare ${list.length > 3 ? "the first 3" : "these " + list.length}` : "Compare with another car";
+  const msg = "Hi Garage 34, I'd like to know more about:\n" + list.map(c => `- ${c.year} ${c.make} ${c.model} (${fmtPrice(c.price)})`).join("\n");
+  $("#sd-wa").href = "https://wa.me/918108816497?text=" + encodeURIComponent(msg);
+}
+let drawerReturn = null;
+function openDrawer() {
+  drawerReturn = document.activeElement; renderDrawer();
+  scrim.hidden = false; drawer.hidden = false; document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => { drawer.classList.add("in"); scrim.classList.add("in"); });
+  $("#sd-close").focus();
+}
+function closeDrawer(restore = true) {
+  drawer.classList.remove("in"); scrim.classList.remove("in");
+  setTimeout(() => { drawer.hidden = true; scrim.hidden = true; }, reduceMotion ? 0 : 320);
+  if (modal.hidden && cmpModal.hidden) document.body.style.overflow = "";
+  if (restore && drawerReturn && drawerReturn.focus) drawerReturn.focus();
+}
+$("#open-saved").addEventListener("click", openDrawer);
+$("#sd-close").addEventListener("click", () => closeDrawer());
+scrim.addEventListener("click", () => closeDrawer());
+$("#sd-compare").addEventListener("click", () => { const ids = [...saved]; closeDrawer(false); openCompare(ids); });
+$("#sd-enquire").addEventListener("click", () => {
+  const list = [...saved].map(id => CARS.find(c => c.id === id)); closeDrawer(false);
+  prefillLead(list[0].id, "Viewing");
+  if (list.length > 1) $("#l-msg").value = "I'd like to see: " + list.map(c => `${c.year} ${c.make} ${c.model}`).join(", ") + ".";
+});
+
+/* global clicks: hearts, open-car links, compare links */
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-save]");
+  if (s) { e.preventDefault(); toggleSave(s.dataset.save); if (s.classList.contains("heart")) { s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop"); } return; }
+  const cmp = e.target.closest("[data-compare]");
+  if (cmp) { const id = cmp.dataset.compare; if (!modal.hidden) closeCar(); openCompare([id, ...[...saved].filter(x => x !== id)]); return; }
+  const oc = e.target.closest("[data-open-car]");
+  if (oc) { if (!drawer.hidden) closeDrawer(false); if (!cmpModal.hidden) closeCompare(); openCar(oc.dataset.openCar); return; }
+  if (e.target.closest("[data-close-drawer]")) closeDrawer(false);
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!cmpModal.hidden) { e.stopImmediatePropagation(); closeCompare(); }
+  else if (!drawer.hidden) { e.stopImmediatePropagation(); closeDrawer(); }
+}, true);
+syncSaved();
+
+/* ---------- compare ---------- */
+let cmpIds = [], cmpReturn = null;
+const CMP_ROWS = [
+  ["On-road price", c => c.price, fmtPrice, "low"],
+  ["EMI from", c => Math.round(emiOf(c.price)), fmtEmi, "low"],
+  ["Year", c => c.year, v => v, "high"],
+  ["Km driven", c => c.km, fmtKm, "low"],
+  ["Owners", c => c.owners, ownerTxt, "low"],
+  ["Power", c => c.engine.bhp, v => v + " bhp", "high"],
+  ["Torque", c => c.engine.nm, v => v + " Nm", "high"],
+  ["0–100 km/h", c => c.engine.zero, v => v + " s", "low"],
+  ["Top speed", c => c.engine.top, v => v + " km/h", "high"],
+  ["Boot space", c => c.bootL, v => v + " litres", "high"],
+  ["Seats", c => c.seats, v => v, "high"],
+  ["Engine", c => c.engine.cc ? `${(c.engine.cc / 1000).toFixed(1)}-litre ${c.engine.name}` : c.engine.name, v => v, null],
+  ["Gearbox", c => c.trans, v => v, null],
+  ["Drivetrain", c => c.drive, v => v, null],
+  ["Fuel", c => c.fuel, v => v, null],
+  ["Exterior", c => c.paint, v => v, null],
+  ["Interior", c => c.interior, v => v, null],
+  ["Registration", c => `${c.rto} · ${c.state}`, v => v, null],
+  ["Warranty", c => c.warranty, v => v, null]
+];
+function openCompare(ids) {
+  cmpReturn = document.activeElement;
+  cmpIds = [...new Set(ids.filter(Boolean))].slice(0, 3);
+  const pool = CARS.map(c => c.id).filter(id => !cmpIds.includes(id));
+  while (cmpIds.length < 2) cmpIds.push(pool.shift());
+  renderCompare(); cmpModal.hidden = false; document.body.style.overflow = "hidden"; $("#cm-close").focus();
+}
+function closeCompare() { cmpModal.hidden = true; if (modal.hidden) document.body.style.overflow = ""; if (cmpReturn && cmpReturn.focus) cmpReturn.focus(); }
+function renderCompare() {
+  const cars = cmpIds.map(id => CARS.find(c => c.id === id));
+  const opts = sel => CARS.map(c => `<option value="${c.id}"${c.id === sel ? " selected" : ""}>${c.year} ${esc(c.make)} ${esc(c.model)}</option>`).join("");
+  let h = `<div class="cmp-grid" style="--n:${cars.length}"><div class="cmp-corner"><span>The best figure in each row is marked.</span>${cars.length < 3 ? '<button class="btn sm" type="button" id="cmp-add">Add a third car</button>' : ""}</div>`;
+  cars.forEach((c, i) => { h += `<div class="cmp-head"><img src="${img(c.key, "ext")}" alt="${esc(c.make + " " + c.model)}"><label class="sr" for="cmp-s${i}">Car ${i + 1}</label><select id="cmp-s${i}" data-slot="${i}">${opts(c.id)}</select><div class="cmp-acts"><button class="linkbtn" type="button" data-open-car="${c.id}">View car</button>${cars.length > 2 ? `<button class="linkbtn" type="button" data-remove="${i}">Remove</button>` : ""}</div></div>`; });
+  CMP_ROWS.forEach(([label, get, fmt, better]) => {
+    const vals = cars.map(get); let best = null;
+    if (better) { const t = better === "low" ? Math.min(...vals) : Math.max(...vals); if (vals.some(v => v !== t)) best = t; }
+    h += `<div class="cmp-label">${label}</div>` + vals.map(v => `<div class="cmp-cell${best !== null && v === best ? " best" : ""}">${esc(fmt(v))}</div>`).join("");
+  });
+  h += `<div class="cmp-label" style="border-top:0"></div>` + cars.map(c => `<div class="cmp-cell" style="border-top:0"><button class="btn sm solid" type="button" data-cmp-enquire="${c.id}">Enquire</button></div>`).join("") + `</div>`;
+  $("#cmp").innerHTML = h;
+}
+$("#cmp").addEventListener("change", e => { const s = e.target.closest("[data-slot]"); if (!s) return; cmpIds[+s.dataset.slot] = s.value; renderCompare(); $("#cmp-s" + s.dataset.slot).focus(); });
+$("#cmp").addEventListener("click", e => {
+  if (e.target.closest("#cmp-add")) { cmpIds.push(CARS.find(c => !cmpIds.includes(c.id)).id); renderCompare(); return; }
+  const r = e.target.closest("[data-remove]"); if (r) { cmpIds.splice(+r.dataset.remove, 1); renderCompare(); return; }
+  const en = e.target.closest("[data-cmp-enquire]"); if (en) { closeCompare(); if (!modal.hidden) closeCar(); prefillLead(en.dataset.cmpEnquire, "Enquire"); }
+});
+$("#cm-close").addEventListener("click", closeCompare);
+$("#open-compare").addEventListener("click", () => openCompare([...saved]));
+
+/* ---------- find-my-car quiz ---------- */
+(() => {
+  const Q = [
+    { k: "who", q: "Who'll be behind the wheel?", o: [["me", "Me, most days"], ["chauffeur", "A chauffeur"], ["both", "A bit of both"]] },
+    { k: "use", q: "Where will it spend most of its time?", o: [["city", "City traffic"], ["highway", "Highways and weekend trips"], ["track", "Track days and ghat roads"], ["rough", "Rough roads and the hills"]] },
+    { k: "budget", q: "What's your budget?", o: [["0-15000000", "Under ₹1.5 Cr"], ["15000000-30000000", "₹1.5 – 3 Cr"], ["30000000-999999999", "Above ₹3 Cr"], ["any", "I'm flexible"]] },
+    { k: "seats", q: "Who usually rides with you?", o: [["2", "One passenger"], ["4", "Three or four of us"], ["5", "The whole family"]] },
+    { k: "vibe", q: "How should it sound?", o: [["loud", "Loud and theatrical"], ["quiet", "Quiet and refined"], ["electric", "Silent and electric"]] }
+  ];
+  const TAGS = {
+    hur: { who: ["me"], use: ["track"], vibe: "loud" }, urus: { who: ["me", "both"], use: ["highway", "rough", "city"], vibe: "loud" },
+    roma: { who: ["me"], use: ["highway", "city"], vibe: "loud" }, p911: { who: ["me"], use: ["track", "city"], vibe: "loud" },
+    g63: { who: ["me", "both"], use: ["rough", "city"], vibe: "loud" }, rr: { who: ["chauffeur", "both"], use: ["highway", "rough"], vibe: "quiet" },
+    cull: { who: ["chauffeur", "both"], use: ["highway", "rough"], vibe: "quiet" }, cgt: { who: ["me"], use: ["highway"], vibe: "quiet" },
+    m4: { who: ["me"], use: ["track", "city"], vibe: "loud" }, etron: { who: ["me"], use: ["city", "highway"], vibe: "electric" },
+    cay: { who: ["me", "both"], use: ["city", "highway", "rough"], vibe: "quiet" }, mays: { who: ["chauffeur"], use: ["city", "highway"], vibe: "quiet" }
+  };
+  const inBudget = (c, b) => { if (b === "any") return true; const [lo, hi] = b.split("-").map(Number); return c.price >= lo && c.price < hi; };
+  function score(c, a) {
+    const t = TAGS[c.key]; let s = 0;
+    if (t.who.includes(a.who)) s += 3;
+    if (t.use.includes(a.use)) s += 3;
+    if (a.budget !== "any") { const [lo, hi] = a.budget.split("-").map(Number); s += inBudget(c, a.budget) ? 4 : -Math.min(5, Math.abs(c.price < lo ? lo - c.price : c.price - hi) / 4e6); }
+    s += c.seats >= +a.seats ? 2 : -4;
+    if (t.vibe === a.vibe) s += 3; else if (a.vibe === "electric") s -= 1;
+    return s + c.engine.bhp / 10000;
+  }
+  function reasons(c, a) {
+    const t = TAGS[c.key], r = [];
+    if (a.who === "chauffeur" && t.who.includes("chauffeur")) r.push(`Made for the back seat: ${c.seatsDesc.charAt(0).toLowerCase() + c.seatsDesc.slice(1)}.`);
+    else r.push(`${c.engine.bhp} bhp and 0–100 km/h in ${c.engine.zero} s for when you take the wheel.`);
+    if (t.use.includes(a.use)) r.push({ city: "Easy to live with in city traffic, with the paperwork already done.", highway: `Relaxed at highway speeds, with ${c.bootL} litres of luggage space.`, track: `Sharp on a track day, with ${c.brakes.split(",")[0].toLowerCase()} brakes.`, rough: `${c.drive} and the ground clearance for rough roads.` }[a.use]);
+    if (t.vibe === a.vibe) r.push({ loud: `A ${c.engine.name} you'll hear before you see it.`, quiet: "Near-silent at cruising speed.", electric: `Silent, with ${c.engine.range || "plenty"} of range.` }[a.vibe]);
+    r.push(inBudget(c, a.budget) ? `${fmtPrice(c.price)} on-road, EMI from ${fmtEmi(emiOf(c.price))}.` : `${fmtPrice(c.price)} on-road, a little outside your budget. EMI from ${fmtEmi(emiOf(c.price))}.`);
+    return r.slice(0, 3);
+  }
+  let i = 0, ans = {};
+  const body = $("#quiz-body"), bar = $("#quiz-bar");
+  function render(focus) {
+    bar.style.width = `${(i / Q.length) * 100}%`;
+    if (i < Q.length) {
+      const q = Q[i];
+      body.innerHTML = `<div class="q-step"><span class="label">Question ${i + 1} of ${Q.length}</span><h3 tabindex="-1">${q.q}</h3><div class="q-opts" role="group" aria-label="${esc(q.q)}">${q.o.map(([v, l]) => `<button type="button" class="q-opt${ans[q.k] === v ? " on" : ""}" data-v="${v}" aria-pressed="${ans[q.k] === v}">${esc(l)}</button>`).join("")}</div>${i ? '<button type="button" class="linkbtn q-back">← Previous question</button>' : ""}</div>`;
+    } else {
+      const ranked = CARS.map(c => [c, score(c, ans)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+      const top = ranked[0];
+      body.innerHTML = `<div class="q-result"><div class="q-match"><img src="${img(top.key, "ext")}" alt="${esc(top.year + " " + top.make + " " + top.model)}"><div><span class="label">Your match</span><h3 tabindex="-1">${esc(top.make)} ${esc(top.model)}</h3><p class="num">${top.year} · ${esc(top.variant)} · ${fmtKm(top.km)}</p><ul>${reasons(top, ans).map(r => `<li>${esc(r)}</li>`).join("")}</ul><div class="q-acts"><button class="btn solid" type="button" data-open-car="${top.id}">Explore this car</button><button class="btn" type="button" data-q-enquire="${top.id}">Book a viewing</button>${heartBtn(top.id).replace('class="heart"', 'class="heart inline"')}</div></div></div>
+      <div class="q-also"><span class="label">Also worth a look</span>${ranked.slice(1, 3).map(c => `<button type="button" class="q-alt" data-open-car="${c.id}"><img src="${img(c.key, "ext")}" alt=""><span><b>${esc(c.make)} ${esc(c.model)}</b><small class="num">${c.year} · ${fmtPrice(c.price)}</small></span></button>`).join("")}<button type="button" class="linkbtn q-restart" style="justify-self:start;margin-top:6px">Start again</button></div></div>`;
+    }
+    if (focus) body.querySelector("h3")?.focus({ preventScroll: true });
+  }
+  body.addEventListener("click", e => {
+    const o = e.target.closest(".q-opt");
+    if (o) { ans[Q[i].k] = o.dataset.v; o.classList.add("on"); setTimeout(() => { i++; render(true); }, reduceMotion ? 0 : 180); return; }
+    if (e.target.closest(".q-back")) { i = Math.max(0, i - 1); render(true); return; }
+    if (e.target.closest(".q-restart")) { i = 0; ans = {}; render(true); return; }
+    const en = e.target.closest("[data-q-enquire]");
+    if (en) { const c = CARS.find(x => x.id === en.dataset.qEnquire); prefillLead(c.id, "Viewing"); $("#l-msg").value = `Matched with the ${c.make} ${c.model} in the Find your match quiz.`; }
+  });
+  render(false);
+})();
+
+/* ---------- trade-in estimator (one box) ---------- */
+(() => {
+  const NOW = 2026;
+  // approximate ex-showroom price when new, in lakh
+  const CATALOG = {
+    "Maruti Suzuki": [["Alto K10", 4.5], ["Swift", 7.5], ["Baleno", 8], ["Dzire", 8], ["Fronx", 9], ["Ciaz", 10], ["Brezza", 11], ["Ertiga", 11], ["XL6", 13], ["Grand Vitara", 15]],
+    "Hyundai": [["Grand i10 Nios", 7], ["i20", 8.5], ["Venue", 10], ["Verna", 14], ["Creta", 15], ["Alcazar", 19], ["Tucson", 32], ["Ioniq 5", 46]],
+    "Tata": [["Tiago", 6.5], ["Punch", 7.5], ["Altroz", 8], ["Nexon", 11], ["Nexon EV", 15], ["Harrier", 20], ["Safari", 22]],
+    "Mahindra": [["Bolero", 10], ["XUV 3XO", 11], ["Thar", 15], ["Scorpio-N", 18], ["XUV700", 20]],
+    "Kia": [["Sonet", 10], ["Carens", 14], ["Seltos", 15], ["EV6", 61], ["Carnival", 64]],
+    "Toyota": [["Glanza", 8.5], ["Urban Cruiser Hyryder", 15], ["Innova Crysta", 22], ["Innova Hycross", 25], ["Fortuner", 40], ["Camry", 46], ["Land Cruiser 300", 220]],
+    "Honda": [["Amaze", 8], ["City", 13], ["Elevate", 14]],
+    "Skoda": [["Kushaq", 14], ["Slavia", 14], ["Superb", 35], ["Kodiaq", 40]],
+    "Volkswagen": [["Virtus", 14], ["Taigun", 14], ["Tiguan", 37]],
+    "MG": [["Astor", 13], ["Hector", 18], ["ZS EV", 22], ["Gloster", 40]],
+    "Jeep": [["Compass", 25], ["Meridian", 33], ["Wrangler", 65]],
+    "Mercedes-Benz": [["A-Class Limousine", 46], ["GLA", 50], ["C-Class", 62], ["GLC", 76], ["E-Class LWB", 78], ["GLE", 100], ["GLS", 130], ["S-Class", 180], ["AMG G 63", 260]],
+    "BMW": [["X1", 50], ["3 Series Gran Limousine", 62], ["5 Series LWB", 73], ["M340i", 74], ["X3", 75], ["X5", 100], ["X7", 125], ["7 Series", 185]],
+    "Audi": [["Q3", 45], ["A4", 47], ["A6", 66], ["Q5", 68], ["Q7", 90], ["Q8", 120]],
+    "Volvo": [["XC60", 70], ["S90", 68], ["XC90", 100]],
+    "Mini": [["Cooper", 45], ["Countryman", 50]],
+    "Lexus": [["ES 300h", 65], ["NX 350h", 70], ["LX 500d", 280]],
+    "Jaguar": [["F-Pace", 80]],
+    "Land Rover": [["Range Rover Velar", 90], ["Defender 110", 105], ["Range Rover Sport", 165], ["Range Rover", 260]],
+    "Porsche": [["Macan", 90], ["Cayenne", 145], ["Panamera", 180], ["911 Carrera", 190]],
+    "Bentley": [["Bentayga", 420], ["Continental GT", 350]],
+    "Lamborghini": [["Huracán", 340], ["Urus", 420]],
+    "Ferrari": [["Roma", 380], ["296 GTB", 540]],
+    "Rolls-Royce": [["Ghost", 700], ["Cullinan", 700]]
+  };
+  const RET = { "Toyota": 1.08, "Maruti Suzuki": 1.06, "Lexus": 1.05, "Porsche": 1.06, "Lamborghini": 1.04, "Mahindra": 1.02, "Ferrari": 1.02, "Hyundai": 1, "Mercedes-Benz": 1, "Honda": .98, "Kia": .98, "Land Rover": .97, "BMW": .96, "Audi": .95, "Volvo": .95, "Mini": .95, "Rolls-Royce": .95, "Tata": .94, "Jeep": .92, "Skoda": .9, "Volkswagen": .9, "MG": .9, "Jaguar": .9, "Bentley": .9 };
+  const OTHER = "__other";
+  const mk = $("#s-make"), md = $("#s-model"), yr = $("#s-year"), km = $("#s-km"), fuel = $("#s-fuel"), tg = $("#e-target");
+  const mkO = $("#s-make-other"), mdO = $("#s-model-other");
+  mk.innerHTML = Object.keys(CATALOG).map(b => `<option>${esc(b)}</option>`).join("") + `<option value="${OTHER}">Another make…</option>`;
+  yr.innerHTML = Array.from({ length: 16 }, (_, k) => `<option>${NOW - 1 - k}</option>`).join("");
+  tg.innerHTML = [...CARS].sort((a, b) => a.price - b.price).map(c => `<option value="${c.id}">${c.year} ${esc(c.make)} ${esc(c.model)} · ${fmtPrice(c.price)}</option>`).join("");
+  const showOther = (row, input, on) => { $(row).hidden = !on; input.disabled = !on; if (!on) { input.value = ""; input.closest(".field").classList.remove("invalid"); } };
+  function fillModels() {
+    const list = CATALOG[mk.value];
+    md.innerHTML = (list ? list.map(([m]) => `<option>${esc(m)}</option>`).join("") : "") + `<option value="${OTHER}">${list ? "Another model…" : "Type the model below"}</option>`;
+    if (!list) md.value = OTHER;
+    showOther("#other-make-row", mkO, mk.value === OTHER);
+    showOther("#other-model-row", mdO, md.value === OTHER);
+  }
+  const defaults = () => { mk.value = "Hyundai"; fillModels(); md.value = "Creta"; yr.value = "2021"; km.value = 35000; tg.value = "cay-24"; fuel.value = "Petrol"; };
+  defaults();
+  const roundTo = (v, step) => Math.round(v / step) * step;
+  function estimate() {
+    const row = (CATALOG[mk.value] || []).find(([m]) => m === md.value);
+    if (!row) return null;
+    const year = +yr.value, k = +km.value, age = Math.max(0, NOW - year);
+    const fa = Math.max(.1, age === 0 ? .9 : .85 * Math.pow(.9, age - 1));
+    const expected = Math.max(1, age) * 10000;
+    const fk = Math.min(1.06, Math.max(.75, 1 - .03 * (k - expected) / 10000));
+    const ff = fuel.value === "Electric" ? .94 : fuel.value === "Diesel" && age > 8 ? .9 : 1;
+    const mid = row[1] * 1e5 * fa * fk * ff * (RET[mk.value] || 1);
+    const step = mid > 1e7 ? 100000 : mid > 2e6 ? 25000 : 10000;
+    return { lo: roundTo(mid * .95, step), hi: roundTo(mid * 1.05, step), mid, age, k, expected };
+  }
+  function render() {
+    $("#s-km-v").textContent = fmtKm(+km.value);
+    const r = estimate(), t = CARS.find(c => c.id === tg.value);
+    const name = `${mk.value === OTHER ? (mkO.value || "your car") : mk.value} ${md.value === OTHER ? (mdO.value || "") : md.value}`.trim();
+    if (!r) {
+      $("#e-val").textContent = "Priced at inspection";
+      $("#e-note").textContent = `We don't have a quick estimate for ${name}, but we buy every make. Leave your number and we'll call with an offer within 24 hours.`;
+      $("#e-toward").textContent = "";
+      $("#s-estimate").value = "";
+      return;
+    }
+    $("#e-val").textContent = `${fmtPrice(r.lo)} – ${fmtPrice(r.hi)}`;
+    const kmNote = r.k > r.expected * 1.15 ? "above" : r.k < r.expected * .85 ? "below" : "about";
+    $("#e-note").textContent = `${r.age}-year-old ${name}, ${fuel.value.toLowerCase()}, ${fmtKm(r.k)}: ${kmNote} the 10,000 km a year we expect. A free doorstep inspection confirms the final figure.`;
+    const bal = t.price - r.mid;
+    $("#e-toward").innerHTML = bal <= 0
+      ? `<b>Your car covers it</b>with about ${esc(fmtPrice(-bal))} to spare.`
+      : `<b>${esc(fmtPrice(roundTo(bal, 10000)))} to pay</b>or EMI from ${esc(fmtEmi(emiOf(bal, 0)))} over 60 months at 9.5%, with your car as the down payment.`;
+    $("#s-estimate").value = `${fmtPrice(r.lo)} – ${fmtPrice(r.hi)} (instant estimate, ${fuel.value}); toward ${t.year} ${t.make} ${t.model}`;
+  }
+  mk.addEventListener("change", () => { fillModels(); render(); });
+  md.addEventListener("change", () => { showOther("#other-model-row", mdO, md.value === OTHER); render(); });
+  [yr, fuel, tg].forEach(el => el.addEventListener("change", render));
+  [km, mkO, mdO].forEach(el => el.addEventListener("input", render));
+  $("#sell-form").addEventListener("reset", () => setTimeout(() => { defaults(); render(); }, 0));
+  render();
+})();
+
+/* ---------- lift inspection: a timed loop. The car drives in from the right, goes up, is checked, comes down and drives off to the left ---------- */
+(() => {
+  const sec = $("#inspect"), stage = $("#lift-stage"), rig = $("#rig"), body = $("#car-body");
+  const reflect = $("#reflect"), shadow = $("#shadow"), tag = $("#lift-tag"), papers = $("#papers"), passed = $("#passed");
+  const count = $("#lift-count"), detail = $("#check-detail"), bar = $("#lift-bar"), scan = $("#scan"), skipBtn = $("#lift-skip");
+  const STEPS = [
+    { k: "paint", n: 32, t: "Paint and body", d: "A gauge measures paint depth on every panel to catch repaints and hidden repairs.", r: "118–136 µm on all 14 panels · original paint", at: [50, -8] },
+    { k: "under", n: 18, t: "Underbody", d: "Up on the lift we check for rust, impact marks, leaks and suspension wear.", r: "No leaks · bushes and mounts in good order", at: [50, 128] },
+    { k: "wheels", n: 16, t: "Wheels, tyres and brakes", d: "Tread depth, tyre date codes, disc and pad thickness, and any kerbed rims.", r: "6.5 mm tread · 2024 date codes · 70% pads", at: [19, 36] },
+    { k: "engine", n: 38, t: "Engine and gearbox", d: "A full OBD scan, a cold start, the gearbox shift log and the service history.", r: "No stored fault codes · clean cold start", at: [15, 32] },
+    { k: "cabin", n: 30, t: "Cabin and electronics", d: "Every screen, seat motor, camera and speaker, plus air-con output and leather condition.", r: "AC 6 °C at the vent · all speakers working", at: [49, -4] },
+    { k: "papers", n: 16, t: "Paperwork", d: "RTO ownership, insurance claim history, pending fines, loan clearance and service records.", r: "", at: null }
+  ];
+  const ZONES = { under: [".z-under"], wheels: [".z-wheel1", ".z-wheel2"], engine: [".z-engine"], cabin: [".z-cabin"] };
+  $("#checks").innerHTML = STEPS.map(s => `<li><b>${s.t}</b><span class="num">${s.n} checks</span></li>`).join("");
+  const lis = [...$("#checks").children];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = t => 1 - Math.pow(1 - t, 3), easeIn = t => t * t * t, easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  // timeline in seconds
+  const STEP = 2.4, IN = [0, 2.4], ARMS = [2.4, 3.0], UP = [3.0, 4.2], CHECKS = [4.2, 4.2 + STEP * STEPS.length];
+  const HOLD = [CHECKS[1], CHECKS[1] + 1.8], DOWN = [HOLD[1], HOLD[1] + 1.2], ARMS_OUT = [DOWN[1], DOWN[1] + .5], OUT = [ARMS_OUT[1], ARMS_OUT[1] + 2.4], LOOP = OUT[1] + .8;
+  let lastKey = null;
+
+  function render({ x, armT, liftT, idx, local, total, ended }) {
+    const H = stage.clientHeight, cw = rig.offsetWidth || 600;
+    const y = -liftT * Math.min(H * .22, cw * .2);
+    rig.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), ${y.toFixed(1)}px)`;
+    rig.style.setProperty("--arm", armT.toFixed(3));
+    reflect.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), ${(-y).toFixed(1)}px)`;
+    reflect.style.opacity = (.16 * (1 - liftT * .6)).toFixed(3);
+    shadow.style.transform = `translateX(calc(-50% + ${x.toFixed(1)}px)) scale(${(1 - .25 * liftT).toFixed(3)})`;
+    shadow.style.opacity = (1 - .55 * liftT).toFixed(3);
+    let rot = (x / (cw * .079)) * 57.3; // rolling forward to the left turns the wheels anticlockwise
+    if (idx === 2) rot -= local * 540;
+    body.style.setProperty("--rot", rot.toFixed(1) + "deg");
+    count.textContent = total;
+    scan.style.setProperty("--so", idx === 0 ? "1" : "0"); scan.style.setProperty("--sx", (1 - local).toFixed(3));
+    const key = idx >= 0 ? STEPS[idx].k : null;
+    Object.entries(ZONES).forEach(([k, sels]) => sels.forEach(s => body.querySelector(s).classList.toggle("on", k === key)));
+    papers.classList.toggle("on", key === "papers" || (ended && total === 150));
+    passed.classList.toggle("on", ended && total === 150);
+    lis.forEach((li, i) => { li.classList.toggle("done", i < idx || (ended && total === 150)); li.classList.toggle("active", i === idx); });
+    const k2 = ended ? (total === 150 ? "end" : "idle") : idx;
+    if (k2 !== lastKey) {
+      lastKey = k2;
+      const s = idx >= 0 ? STEPS[idx] : null;
+      if (s && s.at) { tag.textContent = s.r; tag.style.left = s.at[0] + "%"; tag.style.top = s.at[1] + "%"; tag.classList.add("on"); } else tag.classList.remove("on");
+      detail.textContent = k2 === "end" ? "All 150 checks passed. Every car in the collection goes through this, and you get the signed report."
+        : s ? `${s.t}: ${s.d}${s.r ? " Typical result: " + s.r + "." : ""}`
+        : "Next car coming in…";
+    }
+  }
+  function frameAt(t) {
+    const W = stage.clientWidth, cw = rig.offsetWidth || 600, far = W / 2 + cw;
+    let x = 0;
+    if (t < IN[1]) x = (1 - easeOut(seg(t, ...IN))) * far;            // from the right
+    else if (t >= OUT[0]) x = -easeIn(seg(t, ...OUT)) * far;           // away to the left
+    const armT = t < ARMS[1] ? easeInOut(seg(t, ...ARMS)) : t < ARMS_OUT[0] ? 1 : 1 - easeInOut(seg(t, ...ARMS_OUT));
+    const liftT = t < DOWN[0] ? easeInOut(seg(t, ...UP)) : 1 - easeInOut(seg(t, ...DOWN));
+    const inChecks = t >= CHECKS[0] && t < CHECKS[1];
+    const ip = seg(t, ...CHECKS) * STEPS.length;
+    const idx = inChecks ? Math.min(STEPS.length - 1, Math.floor(ip)) : -1, local = inChecks ? ip - idx : 0;
+    let total = 0;
+    if (t >= CHECKS[1] && t < OUT[1]) total = 150;
+    else if (inChecks) total = STEPS.slice(0, idx).reduce((a, s) => a + s.n, 0) + Math.round(STEPS[idx].n * clamp(local * 1.35));
+    bar.style.width = (t / LOOP * 100).toFixed(1) + "%";
+    render({ x, armT, liftT, idx, local, total, ended: t >= CHECKS[1] });
+  }
+  // finished state shown when skipped or with reduced motion: car parked, every check ticked
+  function showSummary() {
+    bar.style.width = "100%";
+    render({ x: 0, armT: 0, liftT: 0, idx: -1, local: 0, total: 150, ended: true });
+  }
+
+  let raf = 0, t0 = 0, elapsed = 0, visible = false, skipped = reduceMotion;
+  const loop = now => {
+    raf = requestAnimationFrame(loop);
+    const t = ((now - t0) / 1000) % LOOP;
+    elapsed = t; frameAt(t);
+  };
+  const play = () => { if (raf || skipped) return; t0 = performance.now() - elapsed * 1000; raf = requestAnimationFrame(loop); };
+  const pause = () => { cancelAnimationFrame(raf); raf = 0; };
+  const setSkipLabel = () => { skipBtn.textContent = skipped ? "Replay" : "Skip"; skipBtn.setAttribute("aria-label", skipped ? "Replay the inspection animation" : "Skip the inspection animation"); };
+  skipBtn.addEventListener("click", () => {
+    if (skipped) { skipped = false; elapsed = 0; lastKey = null; setSkipLabel(); if (visible) play(); }
+    else { skipped = true; pause(); lastKey = null; showSummary(); setSkipLabel(); }
+  });
+  new IntersectionObserver(es => {
+    visible = es[0].isIntersecting;
+    document.body.classList.toggle("rev-on", visible);
+    if (visible) play(); else pause();
+  }, { threshold: .2 }).observe(sec);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); else if (visible) play(); });
+  addEventListener("resize", () => { if (skipped) showSummary(); });
+  setSkipLabel();
+  if (skipped) showSummary(); else frameAt(0);
+})();
+
+/* ---------- paperwork stamps land as each document scrolls into view ---------- */
+(() => {
+  const docs = $("#docs"); if (reduceMotion || !("IntersectionObserver" in window)) return;
+  docs.classList.add("armed");
+  [...docs.children].forEach((d, i) => d.style.setProperty("--d", (i * .16) + "s"));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .45 });
+  [...docs.children].forEach(d => io.observe(d));
+})();
+
+/* ---------- car sourcing in the enquiry form ---------- */
+(() => {
+  const sel = $("#l-car"), row = $("#src-row"), inp = $("#l-source");
+  const sync = () => { const on = sel.value === "source"; row.hidden = !on; inp.disabled = !on; if (on) $("#l-intent").value = "Source a car"; else inp.closest(".field").classList.remove("invalid"); };
+  sel.addEventListener("change", sync);
+  $("#src-start").addEventListener("click", () => {
+    sel.value = "source"; sync();
+    $("#lead-form").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    setTimeout(() => inp.focus({ preventScroll: true }), reduceMotion ? 0 : 500);
+  });
+})();
+
+/* ---------- EMI ---------- */
+function calc() {
+  const price = +$("#c-price").value, down = +$("#c-down").value, ten = +$("#c-ten").value, rate = +$("#c-rate").value;
+  const loan = price * (1 - down / 100), emi = emiOf(price, down, ten, rate);
+  $("#c-price-v").textContent = fmtPrice(price); $("#c-down-v").textContent = `${down}% · ${fmtPrice(price * down / 100)}`;
+  $("#c-ten-v").textContent = `${ten / 12} years`; $("#c-rate-v").textContent = rate.toFixed(2) + "%";
+  $("#c-emi").textContent = inr(emi); $("#c-loan").textContent = fmtPrice(loan); $("#c-int").textContent = fmtPrice(emi * ten - loan);
+}
+["c-price", "c-down", "c-ten", "c-rate"].forEach(id => $("#" + id).addEventListener("input", calc)); calc();
+
+/* ---------- leads ---------- */
+let db = null;
+const STANDALONE = !window.claude; // true on the public website, false inside claude.ai
+const WA_NUMBER = "918108816497";
+if (STANDALONE) document.querySelectorAll("#lead-form button[type=submit], #sell-form button[type=submit]").forEach(b => b.textContent = "Send on WhatsApp");
+const dbReady = (async () => { try { db = await window.claude?.use?.("db"); } catch { db = null; } return db; })();
+function prefillLead(id, intent) {
+  $("#l-car").value = id; $("#l-car").dispatchEvent(new Event("change")); $("#l-intent").value = intent;
+  const c = CARS.find(x => x.id === id);
+  if (c) $("#l-budget").value = c.price < 15e6 ? "Under ₹1.5 Cr" : c.price < 30e6 ? "₹1.5 – 3 Cr" : "Above ₹3 Cr";
+  $("#enquire").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  setTimeout(() => $("#l-name").focus({ preventScroll: true }), reduceMotion ? 0 : 600);
+}
+document.querySelectorAll("a[data-intent]").forEach(a => a.addEventListener("click", () => { $("#l-intent").value = a.dataset.intent; }));
+const validators = {
+  name: v => v.trim().length >= 2 || "Enter your name so we know who to ask for.",
+  phone: v => /^(\+?91[\s-]?)?[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")) || "Enter a 10-digit Indian mobile number, like 98765 43210.",
+  email: v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Check the email address. It should look like name@example.com.",
+  make: v => v.trim().length >= 2 || "Enter the make, like Porsche or BMW.",
+  model: v => v.trim().length >= 1 || "Enter the model.",
+  year: v => !!v || "Choose the year.",
+  km: v => /^\d{1,7}$/.test(v.replace(/[,\s]/g, "")) || "Enter km as a number, like 24000.",
+  city: v => !!v || "Choose your city.",
+  makeOther: v => v.trim().length >= 2 || "Enter the make, like Ford or Renault.",
+  modelOther: v => v.trim().length >= 1 || "Enter the model.",
+  sourceCar: v => v.trim().length >= 3 || "Tell us which car to look for, like a 2022 Porsche 911 GT3."
+};
+function validateField(el) {
+  const fn = validators[el.name]; if (!fn) return true;
+  const res = fn(el.value), f = el.closest(".field"), msg = f.querySelector(".err-msg"), ok = res === true;
+  f.classList.toggle("invalid", !ok); el.setAttribute("aria-invalid", String(!ok));
+  if (msg) { msg.textContent = ok ? "" : res; msg.id = msg.id || el.id + "-err"; el.setAttribute("aria-describedby", msg.id); }
+  return ok;
+}
+for (const form of [$("#lead-form"), $("#sell-form")]) {
+  form.querySelectorAll("input,select").forEach(el => {
+    el.addEventListener("blur", () => { if (el.value || el.closest(".field")?.classList.contains("invalid")) validateField(el); });
+    el.addEventListener("input", () => { if (el.closest(".field")?.classList.contains("invalid")) validateField(el); });
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const els = [...form.querySelectorAll("input,select,textarea")].filter(el => !el.disabled && el.name);
+    const bad = els.filter(el => !validateField(el));
+    if (bad.length) { bad[0].focus(); return; }
+    const data = Object.fromEntries(els.map(el => [el.name, el.value.trim()]));
+    if (data.make === "__other") data.make = data.makeOther || ""; if (data.model === "__other") data.model = data.modelOther || "";
+    const type = form.dataset.type, car = data.car ? CARS.find(c => c.id === data.car) : null;
+    const lead = { type, ...data, carLabel: car ? `${car.year} ${car.make} ${car.model}` : data.car === "source" ? `To source: ${data.sourceCar}` : "", createdAt: new Date().toISOString() };
+    if (STANDALONE) { // on the public website: hand the enquiry to WhatsApp, pre-written
+      const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waMessage(lead, car));
+      const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url;
+      const box = form.querySelector(".success"), first = (data.name || "").split(" ")[0];
+      const t = document.createElement("b"), p = document.createElement("span"), a = document.createElement("a");
+      t.textContent = `Thanks, ${first}. WhatsApp is opening with your message.`;
+      p.textContent = "Press send in WhatsApp and our team will reply within the hour. ";
+      a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open WhatsApp again"; a.style.fontWeight = "600";
+      p.appendChild(a); box.style.borderColor = ""; box.replaceChildren(t, p); box.hidden = false;
+      form.reset(); form.querySelectorAll(".invalid").forEach(f => f.classList.remove("invalid"));
+      return;
+    }
+    const btn = form.querySelector("button[type=submit]"), label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…";
+    let saved = false, reason = "";
+    try {
+      await dbReady;
+      const user = db ? await window.claude.use("user") : null;
+      const uid = user ? await user.id() : null;
+      if (db && uid) {
+        const ref = db.doc("leads/" + uid), snap = await ref.get();
+        const entries = (snap.exists && Array.isArray(snap.data()?.entries)) ? snap.data().entries : [];
+        entries.push(lead);
+        await ref.set({ entries: entries.slice(-50), last: lead.createdAt });
+        saved = true;
+      } else reason = "offline";
+    } catch (err) { reason = err?.code || "error"; }
+    btn.disabled = false; btn.textContent = label;
+    const box = form.querySelector(".success"), first = (data.name || "").split(" ")[0];
+    const t = document.createElement("b"), p = document.createElement("span");
+    box.style.borderColor = "";
+    if (saved || reason === "offline") {
+      t.textContent = type === "Sell" ? `Thanks, ${first}. Your valuation request is in.` : `Thanks, ${first}. We'll call you ${data.time && data.time !== "Anytime" ? "in the " + data.time.toLowerCase().replace(/ \(.*/, "") : "within the hour"}.`;
+      p.textContent = saved ? (type === "Sell" ? "An evaluator will call to fix a time for the doorstep inspection." : car ? `Your relationship manager will have the ${car.make} ${car.model}'s inspection report ready.` : "Your relationship manager will be in touch.") : "This preview isn't connected to the lead inbox, so nothing was sent.";
+      form.reset(); form.querySelectorAll(".invalid").forEach(f => f.classList.remove("invalid"));
+    } else {
+      t.textContent = "Your request didn't go through.";
+      p.textContent = /permission|not_granted/.test(reason) ? "This view can't send enquiries. Call +91 81088 16497 or email drive@garage34.in." : "Check your connection and press the button again. Your details are still in the form.";
+      box.style.borderColor = "var(--err)";
+    }
+    box.replaceChildren(t, p); box.hidden = false;
+    if (saved) toast(type === "Sell" ? "Valuation request sent" : "Callback requested");
+  });
+}
+function waMessage(l, car) {
+  const lines = [];
+  if (l.type === "Sell") {
+    lines.push("Hi Garage 34, I'd like to sell my car.");
+    lines.push(`Car: ${l.year} ${l.make} ${l.model} (${l.fuel}, ${Number(l.km).toLocaleString("en-IN")} km)`);
+    if (l.estimate) lines.push(`Instant estimate: ${l.estimate}`);
+    lines.push(`City: ${l.city}`);
+  } else {
+    const verb = { "Enquire": "enquire about", "Test drive": "book a test drive of", "Viewing": "book a viewing of", "Source a car": "find" }[l.intent] || "enquire about";
+    const what = car ? `the ${car.year} ${car.make} ${car.model} (${fmtPrice(car.price)})` : l.car === "source" ? `a car that isn't on your site: ${l.sourceCar}` : "a car";
+    lines.push(`Hi Garage 34, I'd like to ${verb} ${what}.`);
+    if (l.budget) lines.push(`Budget: ${l.budget}`);
+    if (l.time) lines.push(`Best time to call: ${l.time}`);
+    if (l.message) lines.push(`Note: ${l.message}`);
+  }
+  lines.push(`Name: ${l.name}`, `Phone: ${l.phone}`);
+  if (l.email) lines.push(`Email: ${l.email}`);
+  return lines.join("\n");
+}
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }
+
+/* ---------- owner-only leads inbox ---------- */
+(async () => {
+  try {
+    const user = await window.claude?.use?.("user");
+    if (!user || !(await user.isOwner())) return;
+    await dbReady; if (!db) return;
+    $("#owner-btn").hidden = false;
+    let unsub = null;
+    $("#lm-close").addEventListener("click", () => { $("#leads-modal").hidden = true; });
+    $("#owner-btn").addEventListener("click", () => {
+      $("#leads-modal").hidden = false; $("#lm-close").focus();
+      if (unsub) return;
+      const body = $("#leads-body"); body.textContent = "Loading leads…";
+      const timer = setTimeout(() => { body.textContent = "Leads are taking a while to load. Close this and open it again."; }, 10000);
+      unsub = db.collection("leads").orderBy("last", "desc").limit(200).onSnapshot(snap => {
+        clearTimeout(timer);
+        const rows = snap.docs.flatMap(d => (d.data()?.entries || [])).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+        if (!rows.length) { body.textContent = "No leads yet. Enquiries and valuation requests from the forms appear here."; return; }
+        const cols = ["createdAt", "type", "name", "phone", "email", "carLabel", "intent", "budget", "time", "make", "model", "year", "km", "fuel", "city", "estimate", "message"];
+        const heads = ["Received", "Type", "Name", "Phone", "Email", "Car", "Intent", "Budget", "Call time", "Make", "Model", "Year", "Km", "Fuel", "City", "Estimate", "Message"];
+        const tbl = document.createElement("table"); tbl.className = "leads-table";
+        const hr = tbl.createTHead().insertRow(); heads.forEach(h => { const th = document.createElement("th"); th.textContent = h; hr.appendChild(th); });
+        const tb = tbl.createTBody();
+        rows.forEach(r => { const tr = tb.insertRow(); cols.forEach(k => { const td = tr.insertCell(); let v = r[k] ?? ""; if (k === "createdAt" && v) v = new Date(v).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }); td.textContent = String(v); }); });
+        body.replaceChildren(tbl);
+      }, () => { clearTimeout(timer); body.textContent = "Couldn't load leads. Close this and try again."; });
+    });
+  } catch {}
+})();
+})();
+</script>
+
+</html>
